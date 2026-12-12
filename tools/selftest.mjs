@@ -162,6 +162,44 @@ vm.lessons.forEach((lesson) => {
   }
 });
 
+// ------------------------------------------------------------------ задания на слух
+eq(vm.SKILLS.length, 6, "навыков шесть");
+ok(vm.SKILL_IDS.includes("lis"), "навык аудирования зарегистрирован");
+let listenMin = 99, listenMax = 0;
+vm.lessons.forEach((lesson) => {
+  const aq = vm.lessonQuestions(lesson.id, { audio: true });
+  const lis = aq.filter((q) => q.audio);
+  listenMin = Math.min(listenMin, lis.length);
+  listenMax = Math.max(listenMax, lis.length);
+  ok(aq.length <= 22, `урок ${lesson.id}: не больше 22 заданий`);
+  eq(new Set(aq.map((q) => q.id)).size, aq.length, `урок ${lesson.id}: уникальные id со звуком`);
+  ok(lis.length >= 3, `урок ${lesson.id}: заданий на слух ${lis.length}, ждали >= 3`);
+  eq(vm.lessonQuestions(lesson.id).filter((q) => q.audio).length, 0, `урок ${lesson.id}: без звука нет заданий на слух`);
+
+  lis.forEach((q) => {
+    ok(q.audio.text.length > 0, `${q.id}: есть текст для озвучки`);
+    ok(q.audio.key.indexOf(":") > 0, `${q.id}: есть ключ озвучки`);
+    ok((q.track || []).length > 0, `${q.id}: track не пуст`);
+    (q.track || []).forEach((t) => eq(t.skill, "lis", `${q.id}: навык lis`));
+    ok(!q.sub, `${q.id}: до ответа нет пиньиня`);
+    if (q.id.indexOf("lr-") === 0 || q.id.indexOf("lz-") === 0) {
+      ok(!q.big, `${q.id}: до ответа нет иероглифов`);
+    }
+    if (q.layout === "tones") {
+      ok(vm.toneSafe(vm.wordById[q.words[0]]), `${q.id}: тон без sandhi`);
+    }
+  });
+});
+ok(listenMin >= 3 && listenMax <= 4, `на слух в уроке ${listenMin}–${listenMax} заданий`);
+ok(!vm.toneSafe(vm.wordByZh["你好"]), "你好: sandhi, не годится для тона на слух");
+ok(!vm.toneSafe(vm.wordByZh["不客气"]), "不客气: sandhi, не годится для тона на слух");
+ok(vm.toneSafe(vm.wordByZh["谢谢"]), "谢谢: безопасно для тона на слух");
+
+vm.words.forEach((w) => {
+  const q = vm.questionForSkill(w.id, "lis");
+  ok(!!q && !!q.audio, `навык lis: вопрос для ${w.id}`);
+});
+
 // ------------------------------------------------------------------ sanitize
 const fresh = vm.freshState();
 eq(vm.sanitize(fresh).xp, 0, "sanitize(fresh).xp");
@@ -169,6 +207,7 @@ eq(JSON.stringify(vm.sanitize(fresh)), JSON.stringify(fresh), "sanitize(fresh) =
 const twice = vm.sanitize(vm.sanitize(fresh));
 eq(JSON.stringify(twice), JSON.stringify(vm.sanitize(fresh)), "sanitize идемпотентен");
 eq(vm.sanitize(null).v, vm.STATE_VERSION, "sanitize выдерживает пустой вход");
+eq(vm.sanitize({ v: 2, xp: 5 }).stats.listenOk, 0, "старый прогресс без счётчика слуха");
 
 // ------------------------------------------------------------------ миграция v2
 const firstLesson = levelLessons[0];
@@ -243,6 +282,19 @@ eq(after.words["你"].ok, 1, "applyAnswer пишет результат в сл�
 eq(after.words["你"].sk.tr.step, 1, "applyAnswer двигает SRS");
 eq(after.bestStreak, 1, "applyAnswer запоминает серию");
 
+const heard = vm.applyAnswer(fresh, {
+  correct: true, xp: 10, first: true, listen: true, streak: 1,
+  outcomes: [{ id: "你", skill: "lis", ok: true }]
+});
+eq(heard.stats.listenOk, 1, "ответ на слух считается");
+eq(heard.words["你"].sk.lis.step, 1, "навык lis двигается в SRS");
+const heardBad = vm.applyAnswer(heard, {
+  correct: false, xp: 0, first: true, listen: true, streak: 0,
+  outcomes: [{ id: "你", skill: "lis", ok: false }]
+});
+eq(heardBad.stats.listenOk, 1, "ошибка на слух не прибавляет счётчик");
+eq(heardBad.mistakeSk["你"][0], "lis", "ошибка на слух запоминает навык");
+
 const wrong = vm.applyAnswer(after, {
   correct: false, xp: 0, first: true, streak: 0,
   outcomes: [{ id: "你", skill: "py", ok: false }]
@@ -278,12 +330,34 @@ ok(vm.challengeQuestions("cloze", learned).length >= 1, "cloze: есть зад�
 ok(vm.challengeQuestions("review", learned).length >= 1, "повторение: есть задания");
 eq(vm.challengeQuestions("blitz", fresh).length, 0, "блиц на пустом прогрессе пуст");
 eq(vm.challengeQuestions("due", fresh).length, 0, "due на пустом прогрессе пуст");
+const listenCh = vm.challengeQuestions("listen", learned);
+eq(listenCh.length, 8, "«На слух»: 8 заданий");
+ok(listenCh.every((q) => !!q.audio), "«На слух»: у всех заданий есть звук");
+ok(listenCh.some((q) => q.kind === "build"), "«На слух»: есть сборка предложения");
+eq(vm.challengeQuestions("listen", fresh).length, 0, "«На слух» на пустом прогрессе пуст");
+const few = vm.freshState();
+["你", "我"].forEach((id) => {
+  few.words[id] = {
+    status: "learning", ok: 1, bad: 0, saved: false, seen: true, manual: null,
+    sk: { tr: { ok: 1, bad: 0, step: 1, last: today, due: today } }
+  };
+});
+const fewCh = vm.challengeQuestions("listen", few);
+ok(fewCh.length >= 6 && fewCh.length <= 8, `«На слух» на двух словах: ${fewCh.length} заданий`);
+ok(fewCh.every((q) => !!q.audio), "«На слух» на двух словах: у всех есть звук");
 
 // ------------------------------------------------------------------ достижения
 const ach = vm.buildAch();
 ok(ach.length >= 9, `достижений ${ach.length}`);
 eq(new Set(ach.map((a) => a.id)).size, ach.length, "id достижений уникальны");
 ok(ach.every((a) => typeof a.test === "function"), "у каждого достижения есть test");
+eq(ach.length, 15, "достижений 15");
+const earAch = ach.filter((a) => a.id === "ears" || a.id === "ears50");
+eq(earAch.length, 2, "два достижения за слух");
+const s10 = vm.sanitize({ v: 3, stats: { listenOk: 10 } });
+ok(ach.find((a) => a.id === "ears").test(s10), "«Слух» открывается на 10 ответах");
+ok(!ach.find((a) => a.id === "ears50").test(s10), "«Тонкий слух» ещё закрыт");
+ok(ach.find((a) => a.id === "ears50").test(vm.sanitize({ v: 3, stats: { listenOk: 50 } })), "«Тонкий слух» открывается на 50");
 
 // ------------------------------------------------------------------ импорт/экспорт
 const exported = vm.exportJson(mig);

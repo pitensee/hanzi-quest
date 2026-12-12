@@ -149,7 +149,21 @@ if (cloze) screens.push(["Задание: пропуск", () => UI.ChoiceView({
 if (kinds.choice) screens.push(["Обратная связь (ошибка)", () => UI.Feedback({ q: kinds.choice, ok: false, extra: null, last: false, onNext: noop })]);
 if (kinds.build) screens.push(["Обратная связь (сборка)", () => UI.Feedback({ q: kinds.build, ok: false, extra: null, last: true, onNext: noop })]);
 
+// задания на слух
+const listenQs = vm.lessonQuestions(lesson.id, { audio: true }).filter((q) => q.audio);
+if (listenQs[0]) screens.push(["Задание: на слух", () => UI.ChoiceView({ q: listenQs[0], onResult: noop })]);
+const lzQ = listenQs.filter((q) => q.id.indexOf("lz-") === 0)[0];
+if (lzQ) screens.push(["Задание: иероглифы на слух", () => UI.ChoiceView({ q: lzQ, onResult: noop })]);
+const toneQ = listenQs.filter((q) => q.layout === "tones")[0];
+if (toneQ) screens.push(["Задание: тон на слух", () => UI.ChoiceView({ q: toneQ, onResult: noop })]);
+const listenBuild = vm.challengeQuestions("listen", learned).filter((q) => q.kind === "build")[0];
+if (listenBuild) screens.push(["Задание: предложение на слух", () => UI.BuildView({ q: listenBuild, onResult: noop })]);
+
 screens.push(["Знакомство со словами", () => UI.LearnCards({ ids: lesson.words, onDone: noop, onExit: noop })]);
+screens.push(["Прогон урока со звуком", () => UI.Runner({
+  title: "Урок", questions: vm.lessonQuestions(lesson.id, { audio: true }), mode: "lesson",
+  onCommit: noop, onComplete: () => 0, onExit: noop, onAgain: noop
+})]);
 screens.push(["Прогон урока", () => UI.Runner({
   title: "Урок", questions: qs, mode: "lesson", onCommit: noop,
   onComplete: () => 0, onExit: noop, onAgain: noop

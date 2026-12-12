@@ -452,6 +452,31 @@ textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; ba
 .audio-grid .sel select { max-width: min(100%, 320px); }
 .wrow .speak { width: 32px; height: 32px; }
 
+/* ------------------------------------------------------------------ задания на слух */
+.listen { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; }
+.listen-big {
+  width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--line); background: var(--bg-2); color: var(--accent);
+  box-shadow: var(--shadow); cursor: pointer; transition: transform .12s, background .15s, border-color .15s;
+}
+.listen-big:hover { border-color: var(--accent); background: var(--accent-soft); }
+.listen-big:active { transform: scale(.97); }
+.listen-big.on { border-color: var(--accent); background: var(--accent-soft); animation: hq-speak 1.1s ease-in-out infinite; }
+.listen-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.listen-word { margin-top: 2px; }
+.listen-hint { color: var(--muted); border-style: dashed; }
+.listen.off { min-height: 96px; justify-content: center; }
+.hint {
+  font-size: .85rem; color: var(--ink-2);
+  background: var(--bg-3); border-radius: 10px; padding: 4px 10px; margin: 0;
+}
+.btn-sm { min-height: 36px; padding: 6px 14px; font-size: .85rem; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .listen-big.on { animation: none; }
+  .listen-big:active { transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -712,7 +737,8 @@ const ACADEMY = [
 
 const CHALLENGES = [
   { id: "blitz", title: "\u0411\u043B\u0438\u0446-\u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0447\u0438\u043A", zh: "\u5FEB", desc: "60 \u0441\u0435\u043A\u0443\u043D\u0434 \u043D\u0430 \u043F\u0435\u0440\u0435\u0432\u043E\u0434. \u041F\u043E\u0431\u0435\u0439 \u0441\u0432\u043E\u0439 \u0440\u0435\u043A\u043E\u0440\u0434.", icon: "bolt" },
-  { id: "tones", title: "\u0418\u0441\u043F\u044B\u0442\u0430\u043D\u0438\u0435 \u0442\u043E\u043D\u043E\u0432", zh: "\u8C03", desc: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u0438 \u0442\u043E\u043D \u0441\u043B\u043E\u0433\u0430 \u0438 \u0432\u044B\u0431\u0435\u0440\u0438 \u0432\u0435\u0440\u043D\u044B\u0439 \u043F\u0438\u043D\u044C\u0438\u043D\u044C. \u0411\u0435\u0437 \u0430\u0443\u0434\u0438\u043E.", icon: "wave" },
+  { id: "tones", title: "\u0418\u0441\u043F\u044B\u0442\u0430\u043D\u0438\u0435 \u0442\u043E\u043D\u043E\u0432", zh: "\u8C03", desc: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u0438 \u0442\u043E\u043D \u0441\u043B\u043E\u0433\u0430 \u0438 \u0432\u044B\u0431\u0435\u0440\u0438 \u0432\u0435\u0440\u043D\u044B\u0439 \u043F\u0438\u043D\u044C\u0438\u043D\u044C.", icon: "wave" },
+  { id: "listen", title: "\u041D\u0430 \u0441\u043B\u0443\u0445", zh: "\u542C", desc: "\u0423\u0441\u043B\u044B\u0448\u044C \u0441\u043B\u043E\u0432\u043E \u0438\u043B\u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438 \u0432\u044B\u0431\u0435\u0440\u0438 \u043E\u0442\u0432\u0435\u0442. \u041D\u0443\u0436\u043D\u0430 \u043E\u0437\u0432\u0443\u0447\u043A\u0430.", icon: "wave" },
   { id: "build", title: "\u0421\u0431\u043E\u0440\u043A\u0430 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439", zh: "\u53E5", desc: "\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437 \u0441\u043B\u043E\u0432 \u043F\u043E \u0440\u0443\u0441\u0441\u043A\u043E\u043C\u0443 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0443.", icon: "blocks" },
   { id: "cloze", title: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0441\u043B\u043E\u0432", zh: "\u586B", desc: "\u0412\u0441\u0442\u0430\u0432\u044C \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043D\u043E\u0435 \u0441\u043B\u043E\u0432\u043E \u0432 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435.", icon: "blank" }
 ];
@@ -730,6 +756,7 @@ const SKILLS = [
   { id: "tr", title: "\u041F\u0435\u0440\u0435\u0432\u043E\u0434", hint: "\u043F\u043E\u043D\u0438\u043C\u0430\u0435\u0448\u044C \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0437\u043D\u0430\u043A\u0430" },
   { id: "py", title: "\u041F\u0438\u043D\u044C\u0438\u043D\u044C", hint: "\u0437\u043D\u0430\u0435\u0448\u044C \u0447\u0442\u0435\u043D\u0438\u0435 \u0441 \u0442\u043E\u043D\u0430\u043C\u0438" },
   { id: "tone", title: "\u0422\u043E\u043D", hint: "\u0440\u0430\u0437\u043B\u0438\u0447\u0430\u0435\u0448\u044C \u0442\u043E\u043D \u0441\u043B\u043E\u0433\u0430" },
+  { id: "lis", title: "\u0410\u0443\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435", hint: "\u043F\u043E\u043D\u0438\u043C\u0430\u0435\u0448\u044C \u0441\u043B\u043E\u0432\u043E \u043D\u0430 \u0441\u043B\u0443\u0445" },
   { id: "sent", title: "\u0412 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0438", hint: "\u043F\u0440\u0438\u043C\u0435\u043D\u044F\u0435\u0448\u044C \u0441\u043B\u043E\u0432\u043E \u0432 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0438" }
 ];
 
@@ -1404,6 +1431,22 @@ var HQ = (function () {
     return hanziLen(w.zh) === sylsOf(w.py).length;
   }
 
+  // Тон на слух можно спрашивать только там, где произношение совпадает с записью:
+  // 不 перед четвёртым тоном, 一 и два третьих тона подряд меняют тон (sandhi).
+  function toneSafe(w) {
+    if (!toneable(w)) return false;
+    var syls = sylsOf(w.py);
+    var chars = Array.from(w.zh);
+    var tones = syls.map(function (s) { return parseSyl(s).tone; });
+    for (var i = 0; i < chars.length; i++) {
+      var next = i + 1 < tones.length ? tones[i + 1] : null;
+      if (chars[i] === "不" && next === 4) return false;
+      if (chars[i] === "一" && next !== null) return false;
+      if (tones[i] === 3 && next === 3) return false;
+    }
+    return true;
+  }
+
   function qTone(w, idx) {
     var syls = sylsOf(w.py);
     var i = idx != null ? idx : Math.floor(Math.random() * syls.length);
@@ -1484,6 +1527,74 @@ var HQ = (function () {
       right: shuffle(ws.map(function (w) { return { id: w.id, label: shortRu(w) }; })),
       words: ws.map(function (w) { return w.id; })
     };
+  }
+
+  // ---------------------------------------------------------------- на слух
+  function listenAudio(w) { return { key: "w:" + w.id, text: w.zh }; }
+
+  function qListenRu(w, pool, allWords) {
+    var wrong = pick(distractorPool(pool, allWords).filter(function (x) {
+      return x.id !== w.id && shortRu(x) !== shortRu(w);
+    }), 3);
+    return {
+      kind: "choice", id: "lr-" + w.id,
+      prompt: "\u0427\u0442\u043e \u0442\u044b \u0443\u0441\u043b\u044b\u0448\u0430\u043b?",
+      audio: listenAudio(w),
+      opts: shuffle([w].concat(wrong)).map(function (o) { return { id: o.id, label: o.ru }; }),
+      answer: w.id, words: [w.id],
+      track: [{ id: w.id, skill: "lis" }]
+    };
+  }
+
+  function qListenZh(w, pool, allWords) {
+    var wrong = pick(distractorPool(pool, allWords).filter(function (x) {
+      return x.id !== w.id && x.zh !== w.zh;
+    }), 3);
+    return {
+      kind: "choice", id: "lz-" + w.id,
+      prompt: "\u041d\u0430\u0439\u0434\u0438 \u0443\u0441\u043b\u044b\u0448\u0430\u043d\u043d\u044b\u0435 \u0438\u0435\u0440\u043e\u0433\u043b\u0438\u0444\u044b",
+      audio: listenAudio(w),
+      opts: shuffle([w].concat(wrong)).map(function (o) { return { id: o.id, label: o.zh, py: o.py }; }),
+      answer: w.id, answerZh: true, hideOptPy: true, words: [w.id],
+      track: [{ id: w.id, skill: "lis" }]
+    };
+  }
+
+  function qListenTone(w, idx) {
+    var syls = sylsOf(w.py);
+    var i = idx != null ? idx : Math.floor(Math.random() * syls.length);
+    var sp = parseSyl(syls[i]);
+    return {
+      kind: "choice", id: "lt-" + w.id + "-" + i,
+      prompt: syls.length === 1 ? "\u041a\u0430\u043a\u043e\u0439 \u0442\u043e\u043d \u0443 \u0441\u043b\u043e\u0433\u0430?"
+        : "\u041a\u0430\u043a\u043e\u0439 \u0442\u043e\u043d \u0443 \u0441\u043b\u043e\u0433\u0430 " + (i + 1) + " \u0438\u0437 " + syls.length + "?",
+      audio: listenAudio(w),
+      big: w.zh, layout: "tones", tone: true,
+      opts: [1, 2, 3, 4, 5].map(function (t) {
+        return { id: String(t), label: toneName(t), tone: t };
+      }),
+      answer: String(sp.tone), words: [w.id],
+      track: [{ id: w.id, skill: "lis" }]
+    };
+  }
+
+  function qListenSentence(sn, lesson, wordById, wordByZh) {
+    var q = qBuild(sn, lesson, wordById, wordByZh);
+    var track = [];
+    sn.toks.forEach(function (t) {
+      var w = wordByZh[t[0]];
+      if (!w || !lesson || lesson.words.indexOf(w.id) < 0) return;
+      if (track.some(function (x) { return x.id === w.id; })) return;
+      track.push({ id: w.id, skill: "lis" });
+    });
+    q.id = "ls-" + sn.id;
+    q.prompt = "\u0421\u043e\u0431\u0435\u0440\u0438 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043d\u0430 \u0441\u043b\u0443\u0445";
+    q.audio = {
+      key: "s:" + sn.id,
+      text: sn.toks.map(function (t) { return t[0]; }).join("") + (sn.end || "\u3002")
+    };
+    q.track = track;
+    return q;
   }
 
   // ---------------------------------------------------------------- SRS
@@ -1609,7 +1720,7 @@ var HQ = (function () {
         lessons: {},
         bestStreak: 0,
         days: { last: "", streak: 0, best: 0 },
-        stats: { answers: 0, correct: 0, lessons: 0, challenges: 0, toneOk: 0, perfect: 0 },
+        stats: { answers: 0, correct: 0, lessons: 0, challenges: 0, toneOk: 0, listenOk: 0, perfect: 0 },
         ach: {},
         academy: {},
         mistakes: {},
@@ -1797,6 +1908,7 @@ var HQ = (function () {
       if (info.correct) {
         stats.correct += 1;
         if (info.tone) stats.toneOk += 1;
+        if (info.listen) stats.listenOk += 1;
       }
       var gain = info.correct ? (info.xp != null ? info.xp : (info.first ? XP_FIRST : XP_RETRY)) : 0;
       if (gain && s.stats) {
@@ -1931,7 +2043,8 @@ var HQ = (function () {
       return out;
     }
 
-    function lessonQuestions(lessonId) {
+    function lessonQuestions(lessonId, opts) {
+      var withAudio = !!(opts && opts.audio);
       var lesson = CAT.lessonById[lessonId];
       if (!lesson) return [];
       var ws = lesson.words.map(function (id) { return wordById[id]; }).filter(Boolean);
@@ -1940,6 +2053,11 @@ var HQ = (function () {
       var pool = ws.length >= 4 ? ws : (lv ? lv.words : allWords);
 
       var wordQs = ws.map(function (w, i) {
+        if (withAudio && i % 3 === 2) {
+          var slot = Math.floor((i - 2) / 3);
+          if (slot % 3 === 2 && toneSafe(w)) return qListenTone(w);
+          return slot % 2 ? qListenZh(w, pool, allWords) : qListenRu(w, pool, allWords);
+        }
         if (i % 5 === 2) return qPinyin(w);
         if (i % 7 === 5 && toneable(w)) return qTone(w, w.sandhi ? sylsOf(w.py).length - 1 : void 0);
         return i % 2 ? qRuZh(w, pool, allWords) : qZhRu(w, pool, allWords);
@@ -1965,7 +2083,7 @@ var HQ = (function () {
 
       var seen = {}, uniq = [];
       out.forEach(function (q) { if (q && !seen[q.id]) { seen[q.id] = true; uniq.push(q); } });
-      return uniq.slice(0, 20);
+      return uniq.slice(0, 22);
     }
 
     function questionForSkill(id, skill, pool) {
@@ -1975,6 +2093,10 @@ var HQ = (function () {
       if (skill === "zh") return qRuZh(w, pool, allWords);
       if (skill === "py") return qPinyin(w);
       if (skill === "tone") return toneable(w) ? qTone(w, w.sandhi ? sylsOf(w.py).length - 1 : void 0) : qPinyin(w);
+      if (skill === "lis") {
+        if (toneSafe(w) && Math.random() < 0.3) return qListenTone(w);
+        return Math.random() < 0.5 ? qListenRu(w, pool, allWords) : qListenZh(w, pool, allWords);
+      }
       if (skill === "sent") {
         var opts = [];
         (CAT.buildsByWord[id] || []).forEach(function (x) {
@@ -2003,6 +2125,35 @@ var HQ = (function () {
         return pick(flat, Math.min(8, flat.length)).map(function (w, i) {
           return i % 2 === 0 ? qTone(w) : qPinyin(w);
         });
+      }
+      if (mode === "listen") {
+        if (!pool.length) return [];
+        var words = pick(pool, Math.min(6, pool.length));
+        var lw = words.map(function (w, i) {
+          if (i === 2 && toneSafe(w)) return qListenTone(w);
+          return i % 2 ? qListenZh(w, pool, allWords) : qListenRu(w, pool, allWords);
+        });
+        // Если слов мало, добираем второй тип вопроса по тем же словам.
+        words.forEach(function (w) {
+          if (lw.length >= 6) return;
+          if (!lw.some(function (q) { return q.id === "lr-" + w.id; })) lw.push(qListenRu(w, pool, allWords));
+          if (lw.length >= 6) return;
+          if (!lw.some(function (q) { return q.id === "lz-" + w.id; })) lw.push(qListenZh(w, pool, allWords));
+          if (lw.length >= 6 || !toneSafe(w)) return;
+          if (!lw.some(function (q) { return q.id.indexOf("lt-" + w.id) === 0; })) lw.push(qListenTone(w));
+        });
+        var known = {};
+        pool.forEach(function (w) { known[w.id] = true; });
+        var ready = CAT.allSentences.filter(function (x) {
+          return x.sn.toks.every(function (t) {
+            var w = wordByZh[t[0]];
+            return !w || known[w.id];
+          });
+        });
+        var ls = pick(ready, Math.min(2, ready.length)).map(function (x) {
+          return qListenSentence(x.sn, x.lesson, wordById, wordByZh);
+        });
+        return shuffle(lw.concat(ls));
       }
       if (mode === "build") {
         return pick(CAT.allSentences, Math.min(5, CAT.allSentences.length)).map(function (x) {
@@ -2073,7 +2224,9 @@ var HQ = (function () {
         { id: "lessons5", zh: "\u4e94", title: "\u041f\u044f\u0442\u044c \u0443\u0440\u043e\u043a\u043e\u0432", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 5 \u0443\u0440\u043e\u043a\u043e\u0432", test: function (s) { return lessonsDone(s) >= 5; } },
         { id: "lessons10", zh: "\u5341\u8bfe", title: "\u0414\u0435\u0441\u044f\u0442\u044c \u0443\u0440\u043e\u043a\u043e\u0432", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 10 \u0443\u0440\u043e\u043a\u043e\u0432", test: function (s) { return lessonsDone(s) >= 10; } },
         { id: "lessons25", zh: "\u5b66\u7ae5", title: "\u041f\u043e\u043b\u043e\u0432\u0438\u043d\u0430 \u043f\u0443\u0442\u0438", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 25 \u0443\u0440\u043e\u043a\u043e\u0432", test: function (s) { return lessonsDone(s) >= 25; } },
-        { id: "level1", zh: "\u7ea7", title: "HSK 1 \u043f\u0440\u043e\u0439\u0434\u0435\u043d", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 \u0432\u0441\u0435 \u0443\u0440\u043e\u043a\u0438 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f", test: function (s) { return levelComplete(s, firstReadyLevel()); } }
+        { id: "level1", zh: "\u7ea7", title: "HSK 1 \u043f\u0440\u043e\u0439\u0434\u0435\u043d", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 \u0432\u0441\u0435 \u0443\u0440\u043e\u043a\u0438 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f", test: function (s) { return levelComplete(s, firstReadyLevel()); } },
+        { id: "ears", zh: "\u542c", title: "\u0421\u043b\u0443\u0445", desc: "\u0414\u0430\u0439 10 \u0432\u0435\u0440\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u043d\u0430 \u0441\u043b\u0443\u0445", test: function (s) { return s.stats.listenOk >= 10; } },
+        { id: "ears50", zh: "\u806a", title: "\u0422\u043e\u043d\u043a\u0438\u0439 \u0441\u043b\u0443\u0445", desc: "\u0414\u0430\u0439 50 \u0432\u0435\u0440\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u043d\u0430 \u0441\u043b\u0443\u0445", test: function (s) { return s.stats.listenOk >= 50; } }
       ];
     }
 
@@ -2101,7 +2254,7 @@ var HQ = (function () {
       shortRu: shortRu, normText: normText, shuffle: shuffle, pick: pick,
       dayKey: dayKey, prevDayKey: prevDayKey, addDays: addDays, fmtDate: fmtDate,
       levelInfo: levelInfo, plWords: plWords, plLessons: plLessons, confLabel: confLabel,
-      hanziLen: hanziLen, toneable: toneable,
+      hanziLen: hanziLen, toneable: toneable, toneSafe: toneSafe,
 
       wordSkills: wordSkills, masteredSkills: masteredSkills, autoStatus: autoStatus,
       effStatus: effStatus, wordLegacy: wordLegacy, wordDue: wordDue, wordLast: wordLast,
@@ -2187,6 +2340,57 @@ function clozeText(q) {
   if (!q.cloze) return "";
   var w = WORD_BY_ID[q.answer];
   return q.cloze.parts[0] + (w ? w.zh : "") + q.cloze.parts[1];
+}
+
+function AudioPrompt(props) {
+  var audioOk = useAudioOk();
+  var pS = useState(false), playing = pS[0], setPlaying = pS[1];
+  var said = useRef(false);
+
+  function play(slow) {
+    setPlaying(true);
+    var ok = AUDIO.speak(props.audioKey || null, props.text, {
+      slow: !!slow,
+      onEnd: function () { setPlaying(false); }
+    });
+    if (!ok) setPlaying(false);
+  }
+
+  useEffect(function () {
+    if (!audioOk || said.current) return;
+    said.current = true;
+    play(false);
+  }, [audioOk]);
+
+  if (!audioOk) {
+    return h("div", { className: "listen off" },
+      h("p", { className: "small muted" }, "Озвучка недоступна: нет китайского голоса."));
+  }
+  return h("div", { className: "listen" },
+    h("button", {
+      type: "button", className: "listen-big" + (playing ? " on" : ""),
+      "aria-label": "Прослушать ещё раз",
+      onClick: function () { play(false); }
+    }, h(Icon, { n: "speaker", size: 32 })),
+    h("div", { className: "listen-actions" },
+      h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { play(false); } }, "Ещё раз"),
+      h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { play(true); } }, "Медленно"),
+      props.onHint && h("button", {
+        type: "button", className: "btn btn-ghost btn-sm listen-hint",
+        onClick: props.onHint
+      }, "Не слышно?")));
+}
+
+function listenHint(q) {
+  if (q.layout === "tones") {
+    var t = Number(q.answer);
+    return h("p", { className: "hint" },
+      "Подсказка: ", h("b", { className: "t" + t }, VM.TONE_INFO[t].mark), " ", VM.toneName(t));
+  }
+  var w = WORD_BY_ID[q.answer];
+  if (!w) return null;
+  return h("p", { className: "hint" },
+    "Подсказка: ", h(Hanzi, { size: "md" }, w.zh), " ", h(Pinyin, { py: w.py }));
 }
 
 // ------------------------------------------------------------------ хранилище
@@ -2292,6 +2496,7 @@ function PageHead(props) {
 function ChoiceView(props) {
   var q = props.q, onResult = props.onResult;
   var selState = useState(null), sel = selState[0], setSel = selState[1];
+  var hintS = useState(false), hint = hintS[0], setHint = hintS[1];
   var done = sel !== null;
   var isOk = sel === q.answer;
 
@@ -2310,6 +2515,14 @@ function ChoiceView(props) {
         h("span", { className: "gap" + (done ? (isOk ? " ok" : " bad") : "") }, clozeAns ? clozeAns.zh : "＿＿"),
         q.cloze.parts[1]),
       h("p", { className: "muted" }, q.cloze.ru));
+  } else if (q.audio) {
+    stage = h("div", { className: "ex-stage" },
+      h(AudioPrompt, {
+        text: q.audio.text, audioKey: q.audio.key,
+        onHint: function () { setHint(true); }
+      }),
+      hint && listenHint(q),
+      q.big && h("div", { className: "listen-word" }, h(Hanzi, { size: "lg" }, q.big)));
   } else if (q.bigRu) {
     stage = h("div", { className: "ex-stage" }, h("p", { className: "big-ru" }, q.bigRu));
   } else {
@@ -2350,7 +2563,7 @@ function ChoiceView(props) {
         onClick: function () { choose(o.id); }
       },
         inner,
-        o.py && !o.pyLabel && h(Pinyin, { py: o.py, className: "opt-sub" }),
+        o.py && !o.pyLabel && !q.hideOptPy && h(Pinyin, { py: o.py, className: "opt-sub" }),
         done && o.id === q.answer && h("span", { className: "opt-mark" }, h(Icon, { n: "check", size: 18, sw: 2.4 })),
         done && o.id === sel && o.id !== q.answer && h("span", { className: "opt-mark" }, h(Icon, { n: "x", size: 18, sw: 2.4 })));
     })));
@@ -2429,6 +2642,7 @@ function BuildView(props) {
   var q = props.q, onResult = props.onResult;
   var chosenS = useState([]), chosen = chosenS[0], setChosen = chosenS[1];
   var resS = useState(null), res = resS[0], setRes = resS[1];
+  var hintS = useState(false), hint = hintS[0], setHint = hintS[1];
   var byK = {};
   q.bank.forEach(function (b) { byK[b.k] = b; });
 
@@ -2442,7 +2656,11 @@ function BuildView(props) {
 
   return h("div", { className: "ex" },
     h("p", { className: "ex-prompt" }, q.prompt),
-    h("div", { className: "ex-stage" }, h("p", { className: "big-ru" }, q.ru)),
+    h("div", { className: "ex-stage" },
+      q.audio
+        ? h(AudioPrompt, { text: q.audio.text, audioKey: q.audio.key, onHint: function () { setHint(true); } })
+        : h("p", { className: "big-ru" }, q.ru),
+      q.audio && (hint || res) && h("p", { className: "muted" }, res ? q.ru : "Подсказка: " + q.ru)),
     h("div", { className: "sentence" + (res ? " " + res : ""), "aria-live": "polite" },
       chosen.length === 0 && h("span", { className: "muted" }, "Нажимай на слова ниже"),
       chosen.map(function (k) {
@@ -2471,7 +2689,7 @@ function answerView(q) {
   if (q.id.indexOf("py-") === 0) return h(Pinyin, { py: q.answer });
   var w = WORD_BY_ID[q.answer];
   if (!w) return q.answer;
-  if (q.cloze || q.bigRu) return h("span", null, h("span", { className: "zh", lang: "zh-Hans" }, w.zh), " ", h(Pinyin, { py: w.py }));
+  if (q.cloze || q.bigRu || q.answerZh) return h("span", null, h("span", { className: "zh", lang: "zh-Hans" }, w.zh), " ", h(Pinyin, { py: w.py }));
   return w.ru;
 }
 
@@ -2641,7 +2859,7 @@ function Runner(props) {
     setXpGain(a.xp);
     props.onCommit({
       correct: ok, xp: xp, first: first, retry: !first, outcomes: outcomes,
-      taskKey: q.taskKey, taskOk: ok, tone: !!q.tone, streak: nextStreak
+      taskKey: q.taskKey, taskOk: ok, tone: !!q.tone, listen: !!q.audio, streak: nextStreak
     });
     if (!ok && first && !blitz) {
       setQueue(function (cur) { return cur.concat([Object.assign({}, q, { id: q.id + "-r", retry: true })]); });
@@ -2744,9 +2962,14 @@ function LessonFlow(props) {
   var lesson = LESSON_BY_ID[props.lessonId];
   var phaseS = useState("learn"), phase = phaseS[0], setPhase = phaseS[1];
   var runS = useState(0), run = runS[0], setRun = runS[1];
-  var questions = useMemo(function () { return VM.lessonQuestions(props.lessonId); }, [props.lessonId, run]);
+  var audioS = useState(function () { return AUDIO.available(); });
+  var quizAudio = audioS[0], setQuizAudio = audioS[1];
+  var questions = useMemo(function () {
+    return VM.lessonQuestions(props.lessonId, { audio: quizAudio });
+  }, [props.lessonId, run, quizAudio]);
 
   function startQuiz() {
+    setQuizAudio(AUDIO.available());
     props.onCommit({ markLearning: lesson.words });
     setPhase("quiz");
   }
@@ -2803,12 +3026,13 @@ function PathScreen(props) {
   var nextLesson = nextId ? LESSON_BY_ID[nextId] : null;
   var learnedHere = VM.learnedOfLevel(s, lv.id).length;
   var lvInfo = VM.levelInfo(s.xp);
+  var audioOk = useAudioOk();
 
   var counts = useMemo(function () {
     var m = {};
-    CAT.lessons.forEach(function (l) { m[l.id] = VM.lessonQuestions(l.id).length; });
+    CAT.lessons.forEach(function (l) { m[l.id] = VM.lessonQuestions(l.id, { audio: audioOk }).length; });
     return m;
-  }, []);
+  }, [audioOk]);
 
   var sections = CAT.sections.filter(function (sec) { return sec.level === lv.id; });
   var ready = lv.state === "ready";
@@ -2911,10 +3135,7 @@ function WordSkills(props) {
               "верно ", v.ok, ", ошибок ", v.bad, " · ",
               !v.due || v.due <= today ? "пора повторить" : "повтор " + VM.fmtDate(v.due)))
           : h("span", { className: "small muted" }, "не проверялось"));
-    }),
-    h("li", { className: "off" },
-      h("span", { className: "sk-name" }, "Аудирование"),
-      h("span", { className: "small muted" }, "не проверяется: в этой версии нет озвучки"))),
+    })),
     VM.wordLegacy(ws) && h("p", { className: "small muted" },
       "Ответы из прошлой версии: по навыкам статистики нет. Слово ждёт первого повторения."));
 }
@@ -3083,7 +3304,7 @@ function ToneContour(props) {
 function TonesPanel() {
   return h("div", { className: "panel" },
     h("p", { className: "lead" },
-      "В китайском высота голоса меняет значение слога. Ниже контуры четырёх тонов и нейтральный тон. Это схемы, звука здесь нет."),
+      "В китайском высота голоса меняет значение слога. Ниже контуры четырёх тонов и нейтральный тон. Нажми на динамик, чтобы услышать пример."),
     h("div", { className: "tone-grid" }, [1, 2, 3, 4, 5].map(function (t) {
       var i = VM.TONE_INFO[t];
       return h("div", { key: t, className: "tone-card" },
@@ -3395,14 +3616,20 @@ function Academy(props) {
 }
 
 // ------------------------------------------------------------------ испытания
-function challengeAvailability(id, s) {
+function challengeAvailability(id, s, audioOk) {
   var anyDone = VM.lessonsDone(s) >= 1;
   if (!anyDone) return { ok: false, hint: "Сначала пройди первый урок" };
   var learned = VM.learnedWords(s).length;
+  if (id === "listen" && !audioOk) return { ok: false, hint: "Нужен китайский голос в браузере" };
   if ((id === "blitz" || id === "review" || id === "due") && learned < 1) {
     return { ok: false, hint: "Нужно хотя бы одно изученное слово" };
   }
   if (id === "tones" && learned < 2) return { ok: false, hint: "Нужно хотя бы два слова с тонами" };
+  if (id === "listen") {
+    return learned >= 2
+      ? { ok: true, hint: "6–8 заданий" }
+      : { ok: false, hint: "Нужно хотя бы два изученных слова" };
+  }
   if (id === "tones") return { ok: true, hint: "8 заданий" };
   if (id === "blitz") return { ok: true, hint: "60 секунд" };
   return { ok: true, hint: "5 заданий" };
@@ -3442,6 +3669,7 @@ function ReviewPanel(props) {
 }
 
 function ChallengesScreen(props) {
+  var audioOk = useAudioOk();
   return h("div", { className: "screen" },
     h(PageHead, {
       title: "Испытания", zh: "挑战",
@@ -3451,7 +3679,7 @@ function ChallengesScreen(props) {
     h(ReviewPanel, { rv: props.rv, startChallenge: props.startChallenge }),
     h("h2", { className: "sec-title" }, "Тренировки"),
     h("ul", { className: "ch-grid" }, VM.CHALLENGES.map(function (c) {
-      var av = challengeAvailability(c.id, props.s);
+      var av = challengeAvailability(c.id, props.s, audioOk);
       var rec = props.s.ch[c.id];
       return h("li", { key: c.id, className: "ch-card" + (av.ok ? "" : " off") },
         h("div", { className: "ch-top" },
@@ -3607,10 +3835,7 @@ function ProfileScreen(props) {
           h(Bar, { value: solid, max: Math.max(ws.length, 1), tone: "jade", label: "Закреплено: " + k.title }),
           h("span", { className: "small muted" },
             ws.length ? "проверено слов: " + ws.length + ", закреплено: " + solid : "пока не проверялось"));
-      }),
-      h("li", { className: "off" },
-        h("span", { className: "sk-name" }, "Аудирование"),
-        h("span", { className: "small muted" }, "не отслеживается: в этой версии нет озвучки")))),
+      }))),
 
     h("section", { className: "card" },
       h("h3", null, "Активность за 14 дней"),

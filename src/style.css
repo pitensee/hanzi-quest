@@ -443,3 +443,28 @@ textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; ba
 .audio-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .audio-grid .sel select { max-width: min(100%, 320px); }
 .wrow .speak { width: 32px; height: 32px; }
+
+/* ------------------------------------------------------------------ задания на слух */
+.listen { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; }
+.listen-big {
+  width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--line); background: var(--bg-2); color: var(--accent);
+  box-shadow: var(--shadow); cursor: pointer; transition: transform .12s, background .15s, border-color .15s;
+}
+.listen-big:hover { border-color: var(--accent); background: var(--accent-soft); }
+.listen-big:active { transform: scale(.97); }
+.listen-big.on { border-color: var(--accent); background: var(--accent-soft); animation: hq-speak 1.1s ease-in-out infinite; }
+.listen-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.listen-word { margin-top: 2px; }
+.listen-hint { color: var(--muted); border-style: dashed; }
+.listen.off { min-height: 96px; justify-content: center; }
+.hint {
+  font-size: .85rem; color: var(--ink-2);
+  background: var(--bg-3); border-radius: 10px; padding: 4px 10px; margin: 0;
+}
+.btn-sm { min-height: 36px; padding: 6px 14px; font-size: .85rem; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .listen-big.on { animation: none; }
+  .listen-big:active { transform: none; }
+}
