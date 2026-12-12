@@ -37,6 +37,31 @@ inline.forEach((src, i) => {
 const fk = html.indexOf('id="root"');
 check(fk >= 0, "нет контейнера #root");
 
+// PWA: файлы на месте, манифест корректен, ссылки в HTML
+const pwaFiles = [
+  "manifest.webmanifest", "sw.js",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  "icons/apple-touch-icon-180.png", "icons/favicon-32.png"
+];
+pwaFiles.forEach((f) => check(fs.existsSync(path.join(ROOT, f)), `нет PWA-файла ${f}`));
+try {
+  const mf = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
+  check(!!mf.name && !!mf.short_name, "манифест: нет имени");
+  check(mf.start_url === "./" && mf.scope === "./", "манифест: start_url и scope");
+  check(mf.display === "standalone", "манифест: display");
+  check(Array.isArray(mf.icons) && mf.icons.length >= 3, "манифест: мало иконок");
+  (mf.icons || []).forEach((ic) => check(fs.existsSync(path.join(ROOT, ic.src)), `манифест: нет файла ${ic.src}`));
+} catch (e) {
+  problems.push("манифест не парсится: " + e.message);
+}
+check(html.includes('rel="manifest"'), "в HTML нет ссылки на манифест");
+check(html.includes('navigator.serviceWorker.register("sw.js")'), "в HTML нет регистрации service worker");
+try {
+  new Function(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"));
+} catch (e) {
+  problems.push("sw.js не компилируется: " + e.message);
+}
+
 const kb = (Buffer.byteLength(html) / 1024).toFixed(0);
 console.log(`index.html ${kb} КБ; inline-скриптов ${inline.length}; слов ${dataFile.words.length}`);
 if (problems.length) {

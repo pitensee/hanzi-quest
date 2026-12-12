@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HANZI QUEST — HSK 1</title>
+<meta name="description" content="Тренажёр китайского по HSK 1: 300 слов, 28 уроков, интервальное повторение, озвучка и задания на слух.">
+<meta name="theme-color" content="#F1F3F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1619" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HANZI QUEST">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
 <style>
 /* HANZI QUEST — рисовая бумага и тушь. Извлечено из исходного артефакта. */
@@ -3916,6 +3925,19 @@ function ProfileScreen(props) {
             : "Озвучка выключена.")),
 
     h("section", { className: "card" },
+      h("h3", null, "Приложение"),
+      h("p", { className: "small muted" },
+        "Сайт можно установить на телефон или компьютер: он откроется в отдельном окне и после первого визита будет работать без интернета."),
+      props.canInstall
+        ? h("div", { className: "row-actions left" },
+            h("button", {
+              type: "button", className: "btn btn-primary",
+              onClick: props.onInstall
+            }, h(Icon, { n: "download", size: 18 }), " Установить приложение"))
+        : h("p", { className: "small muted" },
+            "В меню браузера выберите «Установить приложение» или «Добавить на главный экран». Установка доступна на https-адресе.")),
+
+    h("section", { className: "card" },
       h("h3", null, "Прогресс: экспорт и импорт"),
       h("p", { className: "small muted" },
         "Прогресс хранится в браузере на этом устройстве. Хранилище может очиститься, поэтому периодически сохраняй копию. Между устройствами прогресс не переносится автоматически."),
@@ -3993,6 +4015,8 @@ function App() {
   var toastsS = useState([]), toasts = toastsS[0], setToasts = toastsS[1];
   var themeS = useState(readTheme), theme = themeS[0], setThemeState = themeS[1];
   var storeS = useState(storageProbe), storageOk = storeS[0];
+  var installS = useState(false), canInstall = installS[0], setCanInstall = installS[1];
+  var installRef = useRef(null);
   var levelS = useState(VM.firstReadyLevel()), levelId = levelS[0], setLevelId = levelS[1];
   var sRef = useRef(s);
   sRef.current = s;
@@ -4028,6 +4052,36 @@ function App() {
     window.addEventListener("keydown", onKey);
     return function () { window.removeEventListener("keydown", onKey); };
   }, []);
+
+  useEffect(function () {
+    var onPrompt = function (e) {
+      e.preventDefault();
+      installRef.current = e;
+      setCanInstall(true);
+    };
+    var onInstalled = function () {
+      installRef.current = null;
+      setCanInstall(false);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return function () {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  function installApp() {
+    var ev = installRef.current;
+    if (!ev) return;
+    ev.prompt();
+    if (ev.userChoice && ev.userChoice.then) {
+      ev.userChoice.then(function () {
+        installRef.current = null;
+        setCanInstall(false);
+      });
+    }
+  }
 
   function setTheme(t) {
     setThemeState(t);
@@ -4300,6 +4354,7 @@ function App() {
       }),
       tab === "profile" && h(ProfileScreen, {
         s: s, theme: theme, setTheme: setTheme, storageOk: storageOk,
+        canInstall: canInstall, onInstall: installApp,
         onImport: function (ns) { setS(ns); toast("Прогресс загружен."); },
         onReset: function () { setS(VM.freshState()); toast("Прогресс сброшен."); }
       })),
@@ -4323,6 +4378,14 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById("root")).render(h(App, null));
 
+</script>
+<script>
+(function () {
+  if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js")["catch"](function () { });
+  });
+})();
 </script>
 </body>
 </html>

@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HANZI QUEST — HSK 1</title>
+<meta name="description" content="Тренажёр китайского по HSK 1: 300 слов, 28 уроков, интервальное повторение, озвучка и задания на слух.">
+<meta name="theme-color" content="#F1F3F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1619" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HANZI QUEST">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
 <style>
 /*HQ:STYLE*/
@@ -20,6 +29,14 @@ window.__HQ_DATA__ = JSON.parse(document.getElementById("hq-data").textContent);
 </script>
 <script>
 /*HQ:APP*/
+</script>
+<script>
+(function () {
+  if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js")["catch"](function () { });
+  });
+})();
 </script>
 </body>
 </html>

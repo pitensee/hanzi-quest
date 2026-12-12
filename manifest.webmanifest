@@ -1,0 +1,19 @@
+{
+  "name": "HANZI QUEST — HSK 1",
+  "short_name": "HANZI QUEST",
+  "description": "Тренажёр китайского по HSK 1: 300 слов, 28 уроков, интервальное повторение и озвучка.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F1F3F2",
+  "theme_color": "#B5322B",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

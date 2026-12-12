@@ -1634,6 +1634,19 @@ function ProfileScreen(props) {
             : "Озвучка выключена.")),
 
     h("section", { className: "card" },
+      h("h3", null, "Приложение"),
+      h("p", { className: "small muted" },
+        "Сайт можно установить на телефон или компьютер: он откроется в отдельном окне и после первого визита будет работать без интернета."),
+      props.canInstall
+        ? h("div", { className: "row-actions left" },
+            h("button", {
+              type: "button", className: "btn btn-primary",
+              onClick: props.onInstall
+            }, h(Icon, { n: "download", size: 18 }), " Установить приложение"))
+        : h("p", { className: "small muted" },
+            "В меню браузера выберите «Установить приложение» или «Добавить на главный экран». Установка доступна на https-адресе.")),
+
+    h("section", { className: "card" },
       h("h3", null, "Прогресс: экспорт и импорт"),
       h("p", { className: "small muted" },
         "Прогресс хранится в браузере на этом устройстве. Хранилище может очиститься, поэтому периодически сохраняй копию. Между устройствами прогресс не переносится автоматически."),
@@ -1711,6 +1724,8 @@ function App() {
   var toastsS = useState([]), toasts = toastsS[0], setToasts = toastsS[1];
   var themeS = useState(readTheme), theme = themeS[0], setThemeState = themeS[1];
   var storeS = useState(storageProbe), storageOk = storeS[0];
+  var installS = useState(false), canInstall = installS[0], setCanInstall = installS[1];
+  var installRef = useRef(null);
   var levelS = useState(VM.firstReadyLevel()), levelId = levelS[0], setLevelId = levelS[1];
   var sRef = useRef(s);
   sRef.current = s;
@@ -1746,6 +1761,36 @@ function App() {
     window.addEventListener("keydown", onKey);
     return function () { window.removeEventListener("keydown", onKey); };
   }, []);
+
+  useEffect(function () {
+    var onPrompt = function (e) {
+      e.preventDefault();
+      installRef.current = e;
+      setCanInstall(true);
+    };
+    var onInstalled = function () {
+      installRef.current = null;
+      setCanInstall(false);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return function () {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  function installApp() {
+    var ev = installRef.current;
+    if (!ev) return;
+    ev.prompt();
+    if (ev.userChoice && ev.userChoice.then) {
+      ev.userChoice.then(function () {
+        installRef.current = null;
+        setCanInstall(false);
+      });
+    }
+  }
 
   function setTheme(t) {
     setThemeState(t);
@@ -2018,6 +2063,7 @@ function App() {
       }),
       tab === "profile" && h(ProfileScreen, {
         s: s, theme: theme, setTheme: setTheme, storageOk: storageOk,
+        canInstall: canInstall, onInstall: installApp,
         onImport: function (ns) { setS(ns); toast("Прогресс загружен."); },
         onReset: function () { setS(VM.freshState()); toast("Прогресс сброшен."); }
       })),
