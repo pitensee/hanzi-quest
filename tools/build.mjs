@@ -35,6 +35,7 @@ const safeJson = rawJson.replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").r
 const app = [
   read("src/icons.js"),
   read("src/refdata.js"),
+  read("src/audio.js"),
   read("src/vm.js"),
   read("src/ui.js")
 ].join("\n\n");

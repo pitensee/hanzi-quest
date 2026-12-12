@@ -21,6 +21,87 @@ function eq(a, b, msg) {
   ok(a === b, `${msg} (получено ${JSON.stringify(a)}, ожидалось ${JSON.stringify(b)})`);
 }
 
+// ------------------------------------------------------------------ озвучка
+const spoken = [];
+function UttStub(text) {
+  this.text = text;
+  this.lang = "";
+  this.rate = 1;
+  this.pitch = 1;
+  this.voice = null;
+}
+const synthStub = {
+  getVoices: () => [
+    { name: "Microsoft Xiaoxiao Online (Natural) - Chinese (Mainland)", lang: "zh-CN", localService: false },
+    { name: "Google 普通话（中国大陆）", lang: "zh-CN", localService: false },
+    { name: "Microsoft Irina - Russian (Russia)", lang: "ru-RU", localService: true }
+  ],
+  speak(u) { spoken.push(u); if (u.onstart) u.onstart(); if (u.onend) u.onend(); },
+  cancel() { },
+  addEventListener() { }
+};
+const storeMap = new Map();
+const storeStub = {
+  getItem: (k) => (storeMap.has(k) ? storeMap.get(k) : null),
+  setItem: (k, v) => { storeMap.set(k, String(v)); },
+  removeItem: (k) => { storeMap.delete(k); }
+};
+const AUDIO = new Function(
+  "window", "localStorage", "SpeechSynthesisUtterance",
+  read("src/audio.js") + "\nreturn AUDIO;"
+)({ speechSynthesis: synthStub }, storeStub, UttStub);
+
+ok(AUDIO.available(), "аудио: голоса найдены");
+eq(AUDIO.voices().length, 2, "аудио: только китайские голоса");
+ok(/xiaoxiao/i.test(AUDIO.voices()[0].name), "аудио: нейроголос впереди");
+eq(AUDIO.get().rate, 0.85, "аудио: скорость по умолчанию");
+const said0 = spoken.length;
+ok(AUDIO.speak(null, "你好"), "аудио: слово озвучивается");
+eq(spoken[said0].text, "你好", "аудио: текст без потерь");
+eq(spoken[said0].lang, "zh-CN", "аудио: язык zh-CN");
+eq(spoken[said0].rate, 0.85, "аудио: скорость применена");
+ok(!AUDIO.speak(null, "nǐ hǎo"), "аудио: латиница не озвучивается");
+eq(AUDIO.clean("你好，世界！nǐ hǎo"), "你好，世界！", "аудио: чистка текста");
+AUDIO.set({ rate: 2 });
+eq(AUDIO.get().rate, 1.2, "аудио: скорость ограничена");
+AUDIO.set({ rate: 0.85 });
+AUDIO.set({ on: false });
+eq(AUDIO.available(), false, "аудио: выключено — недоступно");
+ok(!AUDIO.speak(null, "你好"), "аудио: выключено — молчит");
+AUDIO.set({ on: true });
+AUDIO.set({ voice: "Google 普通话（中国大陆）" });
+eq(AUDIO.status().voice, "Google 普通话（中国大陆）", "аудио: выбранный голос");
+AUDIO.set({ voice: "" });
+AUDIO.set({ rate: 0.7, auto: false });
+AUDIO.load();
+eq(AUDIO.get().rate, 0.7, "аудио: скорость переживает перезагрузку");
+eq(AUDIO.get().auto, false, "аудио: автоплей переживает перезагрузку");
+AUDIO.set({ rate: 0.85, auto: true });
+
+// Голоса приходят асинхронно: до voiceschanged говорить нечем, после — можно.
+let lateVoices = [];
+const lateSynth = {
+  getVoices: () => lateVoices,
+  speak() { },
+  cancel() { },
+  addEventListener() { }
+};
+const lateStore = {
+  getItem: () => null, setItem() { }, removeItem() { }
+};
+const AUDIO2 = new Function(
+  "window", "localStorage", "SpeechSynthesisUtterance",
+  read("src/audio.js") + "\nreturn AUDIO;"
+)({ speechSynthesis: lateSynth }, lateStore, UttStub);
+eq(AUDIO2.available(), false, "аудио: до загрузки голосов недоступно");
+ok(!AUDIO2.speak(null, "你好"), "аудио: без голоса не говорит");
+let changes = 0;
+AUDIO2.on("change", () => { changes++; });
+lateVoices = [{ name: "Microsoft Huihui Desktop", lang: "zh-CN", localService: true }];
+lateSynth.onvoiceschanged();
+ok(AUDIO2.available(), "аудио: после voiceschanged доступно");
+ok(changes > 0, "аудио: подписчики получают change");
+
 // ------------------------------------------------------------------ каталог
 const levelId = vm.firstReadyLevel();
 const levelLessons = vm.lessonsOfLevel[levelId] || [];

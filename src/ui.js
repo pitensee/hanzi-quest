@@ -19,6 +19,47 @@ var XP_LESSON_BONUS = VM.XP_LESSON_BONUS, XP_PERFECT_BONUS = VM.XP_PERFECT_BONUS
 var XP_CHALLENGE_BONUS = VM.XP_CHALLENGE_BONUS, ACH_BONUS_XP = VM.ACH_BONUS_XP;
 var REVIEW_LIMIT = VM.REVIEW_LIMIT;
 
+// ------------------------------------------------------------------ озвучка
+function useAudioOk() {
+  var s = useState(function () { return AUDIO.available(); });
+  var ok = s[0], setOk = s[1];
+  useEffect(function () {
+    return AUDIO.on("change", function () { setOk(AUDIO.available()); });
+  }, []);
+  return ok;
+}
+
+function SpeakBtn(props) {
+  var audioOk = useAudioOk();
+  var pS = useState(false), playing = pS[0], setPlaying = pS[1];
+  var slow = !!props.slow;
+  var label = props.label || "";
+  if (!audioOk || !props.text) return null;
+  function play() {
+    setPlaying(true);
+    var started = AUDIO.speak(props.audioKey || null, props.text, {
+      slow: slow,
+      onEnd: function () { setPlaying(false); }
+    });
+    if (!started) setPlaying(false);
+  }
+  return h("button", {
+    type: "button",
+    className: "speak" + (label ? " speak-label" : "") + (playing ? " on" : ""),
+    title: slow ? "Прослушать медленно" : "Прослушать",
+    "aria-label": (slow ? "Прослушать медленно: " : "Прослушать: ") + (props.hint || "слово"),
+    onClick: play
+  },
+    h(Icon, { n: "speaker", size: props.size || 18 }),
+    label && h("span", { className: "speak-tx" }, label));
+}
+
+function clozeText(q) {
+  if (!q.cloze) return "";
+  var w = WORD_BY_ID[q.answer];
+  return q.cloze.parts[0] + (w ? w.zh : "") + q.cloze.parts[1];
+}
+
 // ------------------------------------------------------------------ хранилище
 function isObj(o) { return o && typeof o === "object" && !Array.isArray(o); }
 
@@ -309,12 +350,23 @@ function Feedback(props) {
   var q = props.q, ok = props.ok, extra = props.extra;
   var target = q.kind === "build" ? q.target.join("") + q.end : null;
   var w = q.words && q.words.length === 1 ? WORD_BY_ID[q.words[0]] : null;
+  var say = target || (w ? w.zh : "") || clozeText(q);
+  var audioOk = useAudioOk();
   var ref = useRef(null);
+  var said = useRef(false);
   useEffect(function () { if (ref.current) ref.current.focus(); }, []);
+  useEffect(function () {
+    if (!say || !audioOk || said.current) return;
+    if (!AUDIO.get().auto) return;
+    said.current = true;
+    AUDIO.speak(null, say, {});
+  }, [say, audioOk]);
   return h("div", { className: "fb " + (ok ? "fb-ok" : "fb-bad"), role: "status" },
     h("div", { className: "fb-in" },
       h("div", { className: "fb-txt" },
-        h("strong", null, ok ? "Верно" : "Не совсем"),
+        h("div", { className: "fb-head" },
+          h("strong", null, ok ? "Верно" : "Не совсем"),
+          say && h(SpeakBtn, { text: say, size: 18, hint: "ответ" })),
         !ok && target && h("p", null, "Правильно: ", h("span", { className: "zh", lang: "zh-Hans" }, target)),
         !ok && !target && q.kind === "choice" && h("p", null, "Правильный ответ: ", answerView(q)),
         q.kind === "match" && extra && extra.mistakes > 0 && h("p", { className: "muted" }, "Ошибок при сопоставлении: ", extra.mistakes, ". Награда уменьшена."),
@@ -343,6 +395,9 @@ function LearnCards(props) {
       h("p", { className: "eyebrow" }, "Новое слово · ", w.cat),
       h("div", { className: "learn-card" },
         h(Hanzi, { size: "xxl" }, w.zh),
+        h("div", { className: "learn-audio" },
+          h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", label: "Слушать", size: 18 }),
+          h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id + ":slow", slow: true, hint: "слово", label: "Медленно", size: 18 })),
         h(Pinyin, { py: w.py, className: "learn-py" }),
         h("p", { className: "learn-ru" }, w.ru),
         w.pos && h("p", { className: "muted small" }, w.pos),
@@ -354,7 +409,9 @@ function LearnCards(props) {
               h("span", { className: "zh", lang: "zh-Hans" }, c), " = ", VM.PARTS[c]);
           }))),
       w.ex && w.ex.zh && h("div", { className: "example" },
-        h("span", { className: "eyebrow" }, "Пример"),
+        h("div", { className: "ex-head" },
+          h("span", { className: "eyebrow" }, "Пример"),
+          h(SpeakBtn, { text: w.ex.zh, audioKey: "e:" + w.id, hint: "пример", size: 16 })),
         h("p", { className: "zh ex-zh", lang: "zh-Hans" }, w.ex.zh),
         h(Pinyin, { py: w.ex.py, className: "ex-py" }),
         h("p", { className: "muted" }, w.ex.ru))),
@@ -538,7 +595,8 @@ function ResultView(props) {
           return h("li", { key: id },
             h(Hanzi, { size: "md" }, w.zh),
             h(Pinyin, { py: w.py }),
-            h("span", { className: "muted" }, w.ru));
+            h("span", { className: "muted" }, w.ru),
+            h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", size: 16 }));
         })),
         r.wrongTasks && r.wrongTasks.length > 0 && h(Frag, null,
           h("p", { className: "small muted" }, "Предложения, которые не получились с первого раза:"),
@@ -835,6 +893,7 @@ function Grimoire(props) {
                 h("span", { className: "wru" }, w.ru),
                 due && due <= VM.dayKey() && h("span", { className: "pill p-due due-tag" }, "Пора повторить"))),
             h(StatusPill, { status: VM.effStatus(ws) }),
+            h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", size: 18 }),
             h("button", {
               type: "button", className: "icon-btn save" + (ws.saved ? " on" : ""),
               "aria-pressed": ws.saved,
@@ -845,6 +904,9 @@ function Grimoire(props) {
             h("p", { className: "small muted" }, w.cat, " · ", w.pos || "часть речи не указана",
               " · Урок ", (LESSON_BY_ID[w.lesson] ? LESSON_BY_ID[w.lesson].n : "—")),
             w.ex && w.ex.zh && h(Frag, null,
+              h("div", { className: "ex-head" },
+                h("span", { className: "eyebrow" }, "Пример"),
+                h(SpeakBtn, { text: w.ex.zh, audioKey: "e:" + w.id, hint: "пример", size: 16 })),
               h("p", { className: "zh ex-zh", lang: "zh-Hans" }, w.ex.zh),
               h(Pinyin, { py: w.ex.py, className: "ex-py" }),
               h("p", { className: "muted" }, w.ex.ru)),
@@ -902,6 +964,7 @@ function TonesPanel() {
           h("p", { className: "small muted" }, i.short),
           h("p", { className: "small" }, i.desc),
           h("p", { className: "tone-ex" },
+            h(SpeakBtn, { text: i.ex.zh, hint: "пример тона", size: 16 }),
             h(Hanzi, { size: "md" }, i.ex.zh), " ",
             h(Pinyin, { py: i.ex.py }), " ",
             h("span", { className: "muted small" }, i.ex.ru))));
@@ -1160,7 +1223,8 @@ function GrammarPanel() {
           h("p", null, g.text),
           g.ex.map(function (ex) {
             return h("div", { key: ex[0], className: "example" },
-              h("p", { className: "zh ex-zh", lang: "zh-Hans" }, ex[0]),
+              h("p", { className: "zh ex-zh", lang: "zh-Hans" }, ex[0], " ",
+                h(SpeakBtn, { text: ex[0], hint: "пример", size: 16 })),
               h(Pinyin, { py: ex[1], className: "ex-py" }),
               h("p", { className: "muted" }, ex[2]));
           })));
@@ -1305,6 +1369,11 @@ function ProfileScreen(props) {
   var pasteS = useState(""), pasteText = pasteS[0], setPasteText = pasteS[1];
   var confirmS = useState(false), confirmReset = confirmS[0], setConfirmReset = confirmS[1];
   var fileRef = useRef(null);
+  var aS = useState(function () { return AUDIO.get(); }), au = aS[0], setAu = aS[1];
+  useEffect(function () {
+    return AUDIO.on("change", function () { setAu(AUDIO.get()); });
+  }, []);
+  var aSt = AUDIO.status();
   var known = VM.wordsKnown(s);
   var acc = s.stats.answers ? Math.round(s.stats.correct / s.stats.answers * 100) : 0;
   var achCount = ACH.filter(function (a) { return s.ach[a.id]; }).length;
@@ -1444,6 +1513,55 @@ function ProfileScreen(props) {
         }))),
 
     h("section", { className: "card" },
+      h("h3", null, "Озвучка"),
+      h("p", { className: "small muted" },
+        "Слова, примеры и предложения можно слушать. Голос берётся из браузера: на компьютере без китайского языка звук идёт из облака и требует интернета."),
+      h("div", { className: "audio-grid" },
+        h("button", {
+          type: "button", className: "btn btn-chip" + (au.on ? " on" : ""),
+          "aria-pressed": au.on,
+          onClick: function () { AUDIO.set({ on: !au.on }); }
+        }, h(Icon, { n: au.on ? "speaker" : "volume-x", size: 16 }), au.on ? " Включена" : " Выключена"),
+        h("button", {
+          type: "button", className: "btn btn-ghost", disabled: !aSt.ok,
+          onClick: function () { AUDIO.speak(null, "你好！欢迎学习中文。", { rate: au.rate }); }
+        }, "Проверить звук")),
+      h("div", { className: "audio-grid" },
+        h("span", { className: "small muted" }, "Скорость"),
+        [0.7, 0.85, 1].map(function (r) {
+          return h("button", {
+            key: r, type: "button",
+            className: "btn btn-chip" + (au.rate === r ? " on" : ""),
+            "aria-pressed": au.rate === r,
+            onClick: function () { AUDIO.set({ rate: r }); }
+          }, String(r).replace(".", ","), "×");
+        })),
+      h("div", { className: "audio-grid" },
+        h("label", { className: "sel" },
+          h("span", { className: "sr" }, "Голос"),
+          h("select", {
+            value: AUDIO.voices().some(function (v) { return v.name === au.voice; }) ? au.voice : "",
+            onChange: function (e) { AUDIO.set({ voice: e.target.value }); }
+          },
+            h("option", { value: "" }, "Автоматически"),
+            AUDIO.voices().map(function (v) {
+              return h("option", { key: v.name, value: v.name },
+                v.name + (v.local ? " · офлайн" : " · онлайн"));
+            }))),
+        h("button", {
+          type: "button", className: "btn btn-chip" + (au.auto ? " on" : ""),
+          "aria-pressed": au.auto,
+          onClick: function () { AUDIO.set({ auto: !au.auto }); }
+        }, "Автоплей после ответа")),
+      h("p", { className: "small" + (aSt.ok ? " muted" : ""), role: "status" },
+        aSt.ok
+          ? "Голос: " + aSt.voice + (aSt.online ? " · онлайн" : " · офлайн") +
+            ". Клавиша R — повторить, Shift+R — медленно."
+          : au.on
+            ? "Китайский голос не найден. Установите китайский язык в системе или откройте сайт в Chrome или Edge с интернетом."
+            : "Озвучка выключена.")),
+
+    h("section", { className: "card" },
       h("h3", null, "Прогресс: экспорт и импорт"),
       h("p", { className: "small muted" },
         "Прогресс хранится в браузере на этом устройстве. Хранилище может очиститься, поэтому периодически сохраняй копию. Между устройствами прогресс не переносится автоматически."),
@@ -1544,6 +1662,19 @@ function App() {
     else el.setAttribute("data-theme", theme);
   }, [theme]);
 
+  useEffect(function () {
+    var onKey = function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = e.key;
+      if (k !== "r" && k !== "R" && k !== "к" && k !== "К") return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      if (AUDIO.replay(e.shiftKey)) e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return function () { window.removeEventListener("keydown", onKey); };
+  }, []);
+
   function setTheme(t) {
     setThemeState(t);
     try { localStorage.setItem(VM.THEME_KEY, t); } catch (e) { }
@@ -1569,6 +1700,18 @@ function App() {
       setToasts(function (t) { return t.filter(function (x) { return x.id !== id; }); });
     }, 4200);
   }, []);
+
+  var audioWarned = useRef(false);
+  useEffect(function () {
+    var warn = function () {
+      if (audioWarned.current) return;
+      audioWarned.current = true;
+      toast("Не удалось озвучить: проверьте интернет и китайский голос в браузере.");
+    };
+    var offErr = AUDIO.on("error", warn);
+    var offNo = AUDIO.on("unavailable", warn);
+    return function () { offErr(); offNo(); };
+  }, [toast]);
 
   // новые достижения + новые пройденные уроки
   useEffect(function () {

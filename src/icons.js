@@ -27,5 +27,7 @@ const ICONS = {
   info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   plus: "M12 5v14M5 12h14",
   trophy: "M8 4h8v6a4 4 0 0 1-8 0V4zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8",
-  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z"
+  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  speaker: "M4 9v6h4l5 4V5l-5 4H4zM16.5 9.5a4 4 0 0 1 0 5M19 7a8 8 0 0 1 0 10",
+  "volume-x": "M4 9v6h4l5 4V5l-5 4H4zM17 9l5 6M22 9l-5 6"
 };

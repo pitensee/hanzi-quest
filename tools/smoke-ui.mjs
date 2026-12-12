@@ -38,6 +38,7 @@ const localStorageStub = {
 const windowStub = {
   __HQ_DATA__: data,
   location: { hash: "" },
+  speechSynthesis: null,
   scrollTo() { },
   addEventListener() { },
   removeEventListener() { },
@@ -51,12 +52,32 @@ const navigatorStub = { clipboard: { writeText: () => Promise.resolve() } };
 let captured = null;
 const ReactDOMStub = { createRoot: () => ({ render: (el) => { captured = el; } }) };
 
-const src = [read("src/icons.js"), read("src/refdata.js"), read("src/vm.js"), read("src/ui.js")].join("\n\n");
+// ---- заглушка синтеза речи
+const spoken = [];
+function UttStub(text) {
+  this.text = text;
+  this.lang = "";
+  this.rate = 1;
+  this.pitch = 1;
+  this.voice = null;
+}
+windowStub.speechSynthesis = {
+  getVoices: () => [
+    { name: "Microsoft Xiaoxiao Online (Natural) - Chinese (Mainland)", lang: "zh-CN", localService: false },
+    { name: "Google 普通话（中国大陆）", lang: "zh-CN", localService: false },
+    { name: "Microsoft Irina - Russian (Russia)", lang: "ru-RU", localService: true }
+  ],
+  speak(u) { spoken.push(u); if (u.onstart) u.onstart(); if (u.onend) u.onend(); },
+  cancel() { },
+  addEventListener() { }
+};
+
+const src = [read("src/icons.js"), read("src/refdata.js"), read("src/audio.js"), read("src/vm.js"), read("src/ui.js")].join("\n\n");
 const factory = new Function(
-  "React", "ReactDOM", "window", "document", "localStorage", "navigator", "console",
-  src + "\nreturn { App, VM, CAT, PathScreen, Grimoire, Academy, ChallengesScreen, ProfileScreen, LearnCards, Runner, LessonFlow, ChoiceView, MatchView, BuildView, Feedback, ResultView, TonesPanel, RadicalsPanel, StructurePanel, StrokesPanel, GrammarPanel, WORDS, WORD_BY_ID, LESSON_BY_ID };"
+  "React", "ReactDOM", "window", "document", "localStorage", "navigator", "console", "SpeechSynthesisUtterance",
+  src + "\nreturn { App, VM, CAT, PathScreen, Grimoire, Academy, ChallengesScreen, ProfileScreen, LearnCards, Runner, LessonFlow, ChoiceView, MatchView, BuildView, Feedback, ResultView, TonesPanel, RadicalsPanel, StructurePanel, StrokesPanel, GrammarPanel, WORDS, WORD_BY_ID, LESSON_BY_ID, AUDIO, SpeakBtn };"
 );
-const UI = factory(React, ReactDOMStub, windowStub, documentStub, localStorageStub, navigatorStub, console);
+const UI = factory(React, ReactDOMStub, windowStub, documentStub, localStorageStub, navigatorStub, console, UttStub);
 
 // ---- рекурсивный рендер в заглушку
 const problems = [];
@@ -150,6 +171,18 @@ screens.forEach(([name, fn]) => {
   if (problems.length > before) console.error(`  ✗ ${name}`);
   else console.log(`  ✓ ${name}`);
 });
+
+// ---- аудио: только китайский текст доходит до синтеза
+function check(cond, msg) { if (!cond) problems.push(msg); }
+check(UI.AUDIO.available(), "аудио: при заглушке голосов движок доступен");
+check(UI.AUDIO.voices().length === 2, "аудио: отфильтрованы не-китайские голоса");
+const beforeSay = spoken.length;
+check(UI.AUDIO.speak(null, "你好") === true, "аудио: слово уходит в синтез");
+check(spoken.length === beforeSay + 1, "аудио: вызов дошёл до speechSynthesis");
+check(spoken[beforeSay].text === "你好", "аудио: в синтез уходит иероглиф");
+check(spoken[beforeSay].lang === "zh-CN", "аудио: язык zh-CN");
+check(UI.AUDIO.speak(null, "nǐ hǎo") === false, "аудио: пиньинь не озвучивается");
+check(spoken.length === beforeSay + 1, "аудио: пиньинь не дошёл до синтеза");
 
 console.log(`\nэкранов отрисовано: ${screens.length}, компонентов в дереве: ${rendered}`);
 if (problems.length) {

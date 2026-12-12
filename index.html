@@ -418,6 +418,40 @@ textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; ba
 .more-row { display: flex; justify-content: center; padding-top: 6px; }
 .wdetail .note { margin-top: 2px; }
 
+/* ------------------------------------------------------------------ озвучка */
+.speak {
+  flex: none; display: inline-grid; place-items: center; gap: 6px;
+  width: 36px; height: 36px; padding: 0; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--bg-2); color: var(--ink-2);
+  cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.speak:hover { color: var(--accent); border-color: var(--accent); }
+.speak:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.speak:active { transform: scale(.96); }
+.speak.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); animation: hq-speak 1.1s ease-in-out infinite; }
+.speak svg { pointer-events: none; }
+.speak-label {
+  width: auto; height: 38px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: .85rem; font-weight: 600;
+}
+.speak-tx { white-space: nowrap; }
+@keyframes hq-speak {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+  50% { box-shadow: 0 0 0 5px var(--accent-soft); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speak.on { animation: none; }
+  .speak:active { transform: none; }
+}
+.learn-audio { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 2px 0 4px; }
+.ex-head { display: flex; align-items: center; gap: 8px; }
+.ex-head .eyebrow { margin: 0; }
+.fb-head { display: flex; align-items: center; gap: 8px; }
+.audio-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.audio-grid .sel select { max-width: min(100%, 320px); }
+.wrow .speak { width: 32px; height: 32px; }
+
 </style>
 </head>
 <body>
@@ -459,7 +493,9 @@ const ICONS = {
   info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   plus: "M12 5v14M5 12h14",
   trophy: "M8 4h8v6a4 4 0 0 1-8 0V4zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8",
-  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z"
+  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  speaker: "M4 9v6h4l5 4V5l-5 4H4zM16.5 9.5a4 4 0 0 1 0 5M19 7a8 8 0 0 1 0 10",
+  "volume-x": "M4 9v6h4l5 4V5l-5 4H4zM17 9l5 6M22 9l-5 6"
 };
 
 
@@ -736,6 +772,290 @@ const MARKS = {
   u: ["\u016B", "\xFA", "\u01D4", "\xF9"],
   "\xFC": ["\u01D6", "\u01D8", "\u01DA", "\u01DC"]
 };
+
+
+/* HANZI QUEST — озвучка. Отдельный слой без React и DOM: голоса браузера,
+   настройки, воспроизведение. В Node проверяется с заглушкой speechSynthesis.
+   Источник звука один — Web Speech; аудиопак подключается в M3 в speak(). */
+var AUDIO = (function () {
+  "use strict";
+
+  var KEY = "hq-audio";
+  var DEFAULTS = { on: true, rate: 0.85, slow: 0.6, auto: true, voice: "" };
+  var st = {};
+  var subs = [];
+  var voicesCache = [];
+  var current = null;
+  var last = null;
+
+  function defaults() {
+    var o = {};
+    for (var k in DEFAULTS) o[k] = DEFAULTS[k];
+    return o;
+  }
+
+  function clamp(n, a, b) {
+    n = Number(n);
+    return isFinite(n) ? Math.max(a, Math.min(b, n)) : a;
+  }
+
+  function store() {
+    try { return typeof localStorage !== "undefined" ? localStorage : null; }
+    catch (e) { return null; }
+  }
+
+  function synth() {
+    try { return (typeof window !== "undefined" && window.speechSynthesis) || null; }
+    catch (e) { return null; }
+  }
+
+  function UttCtor() {
+    try { return typeof SpeechSynthesisUtterance !== "undefined" ? SpeechSynthesisUtterance : null; }
+    catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- подписки
+  function emit(ev, data) {
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i].ev !== ev) continue;
+      try { subs[i].fn(data); } catch (e) { }
+    }
+  }
+
+  function on(ev, fn) {
+    var rec = { ev: ev, fn: fn };
+    subs.push(rec);
+    return function () {
+      var i = subs.indexOf(rec);
+      if (i >= 0) subs.splice(i, 1);
+    };
+  }
+
+  // ---------------------------------------------------------------- голоса
+  // Чем выше оценка, тем раньше голос в списке. Китайский обязателен.
+  function rank(v) {
+    var n = String(v.name || "").toLowerCase();
+    var l = String(v.lang || "").toLowerCase().replace("_", "-");
+    var s;
+    if (l === "zh-cn") s = 20;
+    else if (l.indexOf("zh") === 0) s = 10;
+    else return -1;
+    if (/xiaoxiao|xiaoyi|yunxi|yunjian|ting-ting|tingting|普通话|huihui|yaoyao|kangkang|meijia/.test(n)) s += 8;
+    if (/natural|neural|online/.test(n)) s += 4;
+    if (/google/.test(n)) s += 3;
+    if (v.localService) s += 2;
+    return s;
+  }
+
+  function refreshVoices() {
+    var s = synth(), list = [];
+    try { list = (s && s.getVoices && s.getVoices()) || []; } catch (e) { list = []; }
+    var zh = [], seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var sc = rank(v);
+      if (sc < 0) continue;
+      var id = String(v.name || "") + "|" + String(v.lang || "");
+      if (seen[id]) continue;
+      seen[id] = true;
+      zh.push({
+        name: String(v.name || ""), lang: String(v.lang || ""),
+        local: !!v.localService, score: sc, voice: v
+      });
+    }
+    zh.sort(function (a, b) { return b.score - a.score; });
+    voicesCache = zh;
+    emit("change", status());
+    return zh;
+  }
+
+  function pick() {
+    if (!voicesCache.length) return null;
+    if (st.voice) {
+      for (var i = 0; i < voicesCache.length; i++) {
+        if (voicesCache[i].name === st.voice) return voicesCache[i];
+      }
+    }
+    return voicesCache[0];
+  }
+
+  function voices() {
+    return voicesCache.map(function (x) {
+      return { name: x.name, lang: x.lang, local: x.local };
+    });
+  }
+
+  function available() {
+    return !!(st.on && voicesCache.length && synth() && UttCtor());
+  }
+
+  function status() {
+    var v = pick();
+    var why = !st.on ? "off" : !synth() ? "nosynth" : !voicesCache.length ? "novoice" : !UttCtor() ? "nouter" : "ok";
+    return {
+      on: !!st.on, ok: why === "ok",
+      voice: v ? v.name : "", online: v ? !v.local : false,
+      count: voicesCache.length, why: why
+    };
+  }
+
+  // ---------------------------------------------------------------- настройки
+  function load() {
+    var s = defaults();
+    var ls = store();
+    if (ls) {
+      try {
+        var raw = ls.getItem(KEY);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && typeof o === "object") {
+            s.on = o.on !== false;
+            s.auto = o.auto !== false;
+            s.rate = clamp(o.rate == null ? DEFAULTS.rate : o.rate, 0.5, 1.2);
+            s.slow = clamp(o.slow == null ? DEFAULTS.slow : o.slow, 0.4, 1);
+            s.voice = typeof o.voice === "string" ? o.voice : "";
+          }
+        }
+      } catch (e) { }
+    }
+    st = s;
+    refreshVoices();
+    return st;
+  }
+
+  function save() {
+    var ls = store();
+    if (!ls) return false;
+    try { ls.setItem(KEY, JSON.stringify(st)); return true; }
+    catch (e) { return false; }
+  }
+
+  function get() {
+    var o = {};
+    for (var k in st) o[k] = st[k];
+    return o;
+  }
+
+  function set(patch) {
+    if (!patch) return get();
+    if ("on" in patch) st.on = !!patch.on;
+    if ("auto" in patch) st.auto = !!patch.auto;
+    if ("rate" in patch) st.rate = clamp(patch.rate, 0.5, 1.2);
+    if ("slow" in patch) st.slow = clamp(patch.slow, 0.4, 1);
+    if ("voice" in patch) st.voice = String(patch.voice || "");
+    save();
+    emit("change", status());
+    return get();
+  }
+
+  // ---------------------------------------------------------------- текст
+  // В синтез уходит только китайское письмо и пунктуация: латиница и русский
+  // заставили бы голос читать их по-английски.
+  function clean(text) {
+    return String(text == null ? "" : text)
+      .replace(/[^\u3400-\u9FFF\u3000-\u303F\uFF01-\uFF65]/g, "");
+  }
+
+  // ---------------------------------------------------------------- звук
+  function stop() {
+    var c = current;
+    current = null;
+    var s = synth();
+    // Лишний cancel() перед первым speak() в некоторых браузерах «съедает» фразу.
+    if (s && (c || s.speaking || s.pending)) {
+      try { s.cancel(); } catch (e) { }
+    }
+    if (c && c.finish) c.finish();
+  }
+
+  function speak(key, text, opts) {
+    opts = opts || {};
+    if (!st.on) return false;
+    var cleanText = clean(text);
+    if (!cleanText) return false;
+    var s = synth(), U = UttCtor();
+    if (!s || !U || !voicesCache.length) { emit("unavailable", status()); return false; }
+
+    var voice = pick();
+    stop();
+
+    var rate = clamp(opts.rate != null ? opts.rate : (opts.slow ? st.slow : st.rate), 0.4, 1.4);
+    var u;
+    try { u = new U(cleanText); } catch (e) { return false; }
+    u.lang = "zh-CN";
+    u.rate = rate;
+    u.pitch = 1;
+    if (voice && voice.voice) u.voice = voice.voice;
+
+    var id = key || ("t:" + cleanText);
+    var token = { key: id, text: cleanText, done: false, onEnd: opts.onEnd };
+
+    function finish() {
+      if (token.done) return;
+      token.done = true;
+      if (current === token) current = null;
+      clearTimeout(token.timer);
+      emit("end", { key: token.key, text: token.text });
+      if (typeof token.onEnd === "function") {
+        try { token.onEnd(); } catch (e) { }
+      }
+    }
+
+    token.finish = finish;
+    current = token;
+    last = { key: id, text: cleanText };
+    u.onstart = function () { emit("start", { key: token.key, text: token.text }); };
+    u.onend = finish;
+    u.onerror = function (e) { emit("error", { key: token.key, error: e }); finish(); };
+    // Страховка от браузеров, которые «забывают» прислать onend.
+    token.timer = setTimeout(finish, Math.min(30000, 5000 + cleanText.length * 800));
+
+    try { s.speak(u); }
+    catch (e) { finish(); return false; }
+    return true;
+  }
+
+  function replay(slow) {
+    if (!last) return false;
+    return speak(last.key, last.text, { slow: !!slow });
+  }
+
+  // M3: предзагрузка клипов аудиопака. Пока источник только синтез.
+  function preload() { return []; }
+
+  function init() {
+    load();
+    var s = synth();
+    if (s) {
+      try {
+        if (s.addEventListener) s.addEventListener("voiceschanged", refreshVoices);
+      } catch (e) { }
+      try { s.onvoiceschanged = refreshVoices; } catch (e) { }
+    }
+    // Голоса в Chrome/Edge приходят асинхронно, иногда после первого кадра.
+    if (!voicesCache.length) {
+      setTimeout(refreshVoices, 250);
+      setTimeout(refreshVoices, 900);
+      setTimeout(refreshVoices, 2000);
+    }
+    // Safari/iOS может отдать список голосов только после первого касания.
+    try {
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("pointerdown", refreshVoices, { once: true });
+      }
+    } catch (e) { }
+  }
+
+  var api = {
+    KEY: KEY,
+    load: load, save: save, get: get, set: set,
+    voices: voices, status: status, available: available,
+    speak: speak, stop: stop, replay: replay, preload: preload,
+    clean: clean, on: on
+  };
+  init();
+  return api;
+})();
 
 
 /* ==HQ:VM-START==
@@ -1828,6 +2148,47 @@ var XP_LESSON_BONUS = VM.XP_LESSON_BONUS, XP_PERFECT_BONUS = VM.XP_PERFECT_BONUS
 var XP_CHALLENGE_BONUS = VM.XP_CHALLENGE_BONUS, ACH_BONUS_XP = VM.ACH_BONUS_XP;
 var REVIEW_LIMIT = VM.REVIEW_LIMIT;
 
+// ------------------------------------------------------------------ озвучка
+function useAudioOk() {
+  var s = useState(function () { return AUDIO.available(); });
+  var ok = s[0], setOk = s[1];
+  useEffect(function () {
+    return AUDIO.on("change", function () { setOk(AUDIO.available()); });
+  }, []);
+  return ok;
+}
+
+function SpeakBtn(props) {
+  var audioOk = useAudioOk();
+  var pS = useState(false), playing = pS[0], setPlaying = pS[1];
+  var slow = !!props.slow;
+  var label = props.label || "";
+  if (!audioOk || !props.text) return null;
+  function play() {
+    setPlaying(true);
+    var started = AUDIO.speak(props.audioKey || null, props.text, {
+      slow: slow,
+      onEnd: function () { setPlaying(false); }
+    });
+    if (!started) setPlaying(false);
+  }
+  return h("button", {
+    type: "button",
+    className: "speak" + (label ? " speak-label" : "") + (playing ? " on" : ""),
+    title: slow ? "Прослушать медленно" : "Прослушать",
+    "aria-label": (slow ? "Прослушать медленно: " : "Прослушать: ") + (props.hint || "слово"),
+    onClick: play
+  },
+    h(Icon, { n: "speaker", size: props.size || 18 }),
+    label && h("span", { className: "speak-tx" }, label));
+}
+
+function clozeText(q) {
+  if (!q.cloze) return "";
+  var w = WORD_BY_ID[q.answer];
+  return q.cloze.parts[0] + (w ? w.zh : "") + q.cloze.parts[1];
+}
+
 // ------------------------------------------------------------------ хранилище
 function isObj(o) { return o && typeof o === "object" && !Array.isArray(o); }
 
@@ -2118,12 +2479,23 @@ function Feedback(props) {
   var q = props.q, ok = props.ok, extra = props.extra;
   var target = q.kind === "build" ? q.target.join("") + q.end : null;
   var w = q.words && q.words.length === 1 ? WORD_BY_ID[q.words[0]] : null;
+  var say = target || (w ? w.zh : "") || clozeText(q);
+  var audioOk = useAudioOk();
   var ref = useRef(null);
+  var said = useRef(false);
   useEffect(function () { if (ref.current) ref.current.focus(); }, []);
+  useEffect(function () {
+    if (!say || !audioOk || said.current) return;
+    if (!AUDIO.get().auto) return;
+    said.current = true;
+    AUDIO.speak(null, say, {});
+  }, [say, audioOk]);
   return h("div", { className: "fb " + (ok ? "fb-ok" : "fb-bad"), role: "status" },
     h("div", { className: "fb-in" },
       h("div", { className: "fb-txt" },
-        h("strong", null, ok ? "Верно" : "Не совсем"),
+        h("div", { className: "fb-head" },
+          h("strong", null, ok ? "Верно" : "Не совсем"),
+          say && h(SpeakBtn, { text: say, size: 18, hint: "ответ" })),
         !ok && target && h("p", null, "Правильно: ", h("span", { className: "zh", lang: "zh-Hans" }, target)),
         !ok && !target && q.kind === "choice" && h("p", null, "Правильный ответ: ", answerView(q)),
         q.kind === "match" && extra && extra.mistakes > 0 && h("p", { className: "muted" }, "Ошибок при сопоставлении: ", extra.mistakes, ". Награда уменьшена."),
@@ -2152,6 +2524,9 @@ function LearnCards(props) {
       h("p", { className: "eyebrow" }, "Новое слово · ", w.cat),
       h("div", { className: "learn-card" },
         h(Hanzi, { size: "xxl" }, w.zh),
+        h("div", { className: "learn-audio" },
+          h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", label: "Слушать", size: 18 }),
+          h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id + ":slow", slow: true, hint: "слово", label: "Медленно", size: 18 })),
         h(Pinyin, { py: w.py, className: "learn-py" }),
         h("p", { className: "learn-ru" }, w.ru),
         w.pos && h("p", { className: "muted small" }, w.pos),
@@ -2163,7 +2538,9 @@ function LearnCards(props) {
               h("span", { className: "zh", lang: "zh-Hans" }, c), " = ", VM.PARTS[c]);
           }))),
       w.ex && w.ex.zh && h("div", { className: "example" },
-        h("span", { className: "eyebrow" }, "Пример"),
+        h("div", { className: "ex-head" },
+          h("span", { className: "eyebrow" }, "Пример"),
+          h(SpeakBtn, { text: w.ex.zh, audioKey: "e:" + w.id, hint: "пример", size: 16 })),
         h("p", { className: "zh ex-zh", lang: "zh-Hans" }, w.ex.zh),
         h(Pinyin, { py: w.ex.py, className: "ex-py" }),
         h("p", { className: "muted" }, w.ex.ru))),
@@ -2347,7 +2724,8 @@ function ResultView(props) {
           return h("li", { key: id },
             h(Hanzi, { size: "md" }, w.zh),
             h(Pinyin, { py: w.py }),
-            h("span", { className: "muted" }, w.ru));
+            h("span", { className: "muted" }, w.ru),
+            h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", size: 16 }));
         })),
         r.wrongTasks && r.wrongTasks.length > 0 && h(Frag, null,
           h("p", { className: "small muted" }, "Предложения, которые не получились с первого раза:"),
@@ -2644,6 +3022,7 @@ function Grimoire(props) {
                 h("span", { className: "wru" }, w.ru),
                 due && due <= VM.dayKey() && h("span", { className: "pill p-due due-tag" }, "Пора повторить"))),
             h(StatusPill, { status: VM.effStatus(ws) }),
+            h(SpeakBtn, { text: w.zh, audioKey: "w:" + w.id, hint: "слово", size: 18 }),
             h("button", {
               type: "button", className: "icon-btn save" + (ws.saved ? " on" : ""),
               "aria-pressed": ws.saved,
@@ -2654,6 +3033,9 @@ function Grimoire(props) {
             h("p", { className: "small muted" }, w.cat, " · ", w.pos || "часть речи не указана",
               " · Урок ", (LESSON_BY_ID[w.lesson] ? LESSON_BY_ID[w.lesson].n : "—")),
             w.ex && w.ex.zh && h(Frag, null,
+              h("div", { className: "ex-head" },
+                h("span", { className: "eyebrow" }, "Пример"),
+                h(SpeakBtn, { text: w.ex.zh, audioKey: "e:" + w.id, hint: "пример", size: 16 })),
               h("p", { className: "zh ex-zh", lang: "zh-Hans" }, w.ex.zh),
               h(Pinyin, { py: w.ex.py, className: "ex-py" }),
               h("p", { className: "muted" }, w.ex.ru)),
@@ -2711,6 +3093,7 @@ function TonesPanel() {
           h("p", { className: "small muted" }, i.short),
           h("p", { className: "small" }, i.desc),
           h("p", { className: "tone-ex" },
+            h(SpeakBtn, { text: i.ex.zh, hint: "пример тона", size: 16 }),
             h(Hanzi, { size: "md" }, i.ex.zh), " ",
             h(Pinyin, { py: i.ex.py }), " ",
             h("span", { className: "muted small" }, i.ex.ru))));
@@ -2969,7 +3352,8 @@ function GrammarPanel() {
           h("p", null, g.text),
           g.ex.map(function (ex) {
             return h("div", { key: ex[0], className: "example" },
-              h("p", { className: "zh ex-zh", lang: "zh-Hans" }, ex[0]),
+              h("p", { className: "zh ex-zh", lang: "zh-Hans" }, ex[0], " ",
+                h(SpeakBtn, { text: ex[0], hint: "пример", size: 16 })),
               h(Pinyin, { py: ex[1], className: "ex-py" }),
               h("p", { className: "muted" }, ex[2]));
           })));
@@ -3114,6 +3498,11 @@ function ProfileScreen(props) {
   var pasteS = useState(""), pasteText = pasteS[0], setPasteText = pasteS[1];
   var confirmS = useState(false), confirmReset = confirmS[0], setConfirmReset = confirmS[1];
   var fileRef = useRef(null);
+  var aS = useState(function () { return AUDIO.get(); }), au = aS[0], setAu = aS[1];
+  useEffect(function () {
+    return AUDIO.on("change", function () { setAu(AUDIO.get()); });
+  }, []);
+  var aSt = AUDIO.status();
   var known = VM.wordsKnown(s);
   var acc = s.stats.answers ? Math.round(s.stats.correct / s.stats.answers * 100) : 0;
   var achCount = ACH.filter(function (a) { return s.ach[a.id]; }).length;
@@ -3253,6 +3642,55 @@ function ProfileScreen(props) {
         }))),
 
     h("section", { className: "card" },
+      h("h3", null, "Озвучка"),
+      h("p", { className: "small muted" },
+        "Слова, примеры и предложения можно слушать. Голос берётся из браузера: на компьютере без китайского языка звук идёт из облака и требует интернета."),
+      h("div", { className: "audio-grid" },
+        h("button", {
+          type: "button", className: "btn btn-chip" + (au.on ? " on" : ""),
+          "aria-pressed": au.on,
+          onClick: function () { AUDIO.set({ on: !au.on }); }
+        }, h(Icon, { n: au.on ? "speaker" : "volume-x", size: 16 }), au.on ? " Включена" : " Выключена"),
+        h("button", {
+          type: "button", className: "btn btn-ghost", disabled: !aSt.ok,
+          onClick: function () { AUDIO.speak(null, "你好！欢迎学习中文。", { rate: au.rate }); }
+        }, "Проверить звук")),
+      h("div", { className: "audio-grid" },
+        h("span", { className: "small muted" }, "Скорость"),
+        [0.7, 0.85, 1].map(function (r) {
+          return h("button", {
+            key: r, type: "button",
+            className: "btn btn-chip" + (au.rate === r ? " on" : ""),
+            "aria-pressed": au.rate === r,
+            onClick: function () { AUDIO.set({ rate: r }); }
+          }, String(r).replace(".", ","), "×");
+        })),
+      h("div", { className: "audio-grid" },
+        h("label", { className: "sel" },
+          h("span", { className: "sr" }, "Голос"),
+          h("select", {
+            value: AUDIO.voices().some(function (v) { return v.name === au.voice; }) ? au.voice : "",
+            onChange: function (e) { AUDIO.set({ voice: e.target.value }); }
+          },
+            h("option", { value: "" }, "Автоматически"),
+            AUDIO.voices().map(function (v) {
+              return h("option", { key: v.name, value: v.name },
+                v.name + (v.local ? " · офлайн" : " · онлайн"));
+            }))),
+        h("button", {
+          type: "button", className: "btn btn-chip" + (au.auto ? " on" : ""),
+          "aria-pressed": au.auto,
+          onClick: function () { AUDIO.set({ auto: !au.auto }); }
+        }, "Автоплей после ответа")),
+      h("p", { className: "small" + (aSt.ok ? " muted" : ""), role: "status" },
+        aSt.ok
+          ? "Голос: " + aSt.voice + (aSt.online ? " · онлайн" : " · офлайн") +
+            ". Клавиша R — повторить, Shift+R — медленно."
+          : au.on
+            ? "Китайский голос не найден. Установите китайский язык в системе или откройте сайт в Chrome или Edge с интернетом."
+            : "Озвучка выключена.")),
+
+    h("section", { className: "card" },
       h("h3", null, "Прогресс: экспорт и импорт"),
       h("p", { className: "small muted" },
         "Прогресс хранится в браузере на этом устройстве. Хранилище может очиститься, поэтому периодически сохраняй копию. Между устройствами прогресс не переносится автоматически."),
@@ -3353,6 +3791,19 @@ function App() {
     else el.setAttribute("data-theme", theme);
   }, [theme]);
 
+  useEffect(function () {
+    var onKey = function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = e.key;
+      if (k !== "r" && k !== "R" && k !== "к" && k !== "К") return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      if (AUDIO.replay(e.shiftKey)) e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return function () { window.removeEventListener("keydown", onKey); };
+  }, []);
+
   function setTheme(t) {
     setThemeState(t);
     try { localStorage.setItem(VM.THEME_KEY, t); } catch (e) { }
@@ -3378,6 +3829,18 @@ function App() {
       setToasts(function (t) { return t.filter(function (x) { return x.id !== id; }); });
     }, 4200);
   }, []);
+
+  var audioWarned = useRef(false);
+  useEffect(function () {
+    var warn = function () {
+      if (audioWarned.current) return;
+      audioWarned.current = true;
+      toast("Не удалось озвучить: проверьте интернет и китайский голос в браузере.");
+    };
+    var offErr = AUDIO.on("error", warn);
+    var offNo = AUDIO.on("unavailable", warn);
+    return function () { offErr(); offNo(); };
+  }, [toast]);
 
   // новые достижения + новые пройденные уроки
   useEffect(function () {
