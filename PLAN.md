@@ -82,11 +82,11 @@ icons.js → refdata.js → vm.js → ui.js
 
 ### 1.4 Публикация
 
-Локальный репозиторий и remote `pitenee/hanzi-quest` есть, один коммит.
-Опубликованная страница **сейчас отдаёт 404** — GitHub Pages не включён
-(или push не дошёл). Это важно: офлайн, service worker и аудиопак требуют https,
-то есть сначала нужно включить Pages (Settings → Pages → Deploy from a branch →
-`main` / root → Save) и убедиться, что `https://pitenee.github.io/hanzi-quest/` жив.
+Репозиторий `pitensee/hanzi-quest` публичный, Pages включён, сайт
+`https://pitensee.github.io/hanzi-quest/` живой. Но в репозитории лежит только
+`index.html` (веб-загрузка), без `src/`, `data/`, манифеста, `sw.js` и иконок:
+приложение работает, а установка и офлайн — нет. Нужен push полной версии
+(см. README, раздел о публикации).
 
 ---
 

@@ -139,7 +139,7 @@ $node = "C:\Users\Pitens\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node
 
 ## Публикация на GitHub Pages
 
-Репозиторий: `https://github.com/pitenee/hanzi-quest`. Pages отдаёт файлы из корня
+Репозиторий: `https://github.com/pitensee/hanzi-quest`. Pages отдаёт файлы из корня
 ветки `main`; отдельная сборка на сервере не нужна — `index.html` собирается локально
 и коммитится.
 
@@ -153,7 +153,22 @@ git push -u origin main
 GitHub откроет окно входа (Git Credential Manager). Затем на сайте GitHub:
 **Settings → Pages → Source: Deploy from a branch → Branch: `main`, папка `/ (root)`
 → Save**. Через 1–2 минуты сайт откроется по адресу
-`https://pitenee.github.io/hanzi-quest/`.
+`https://pitensee.github.io/hanzi-quest/`.
+
+### Если в репозитории уже есть загруженный index.html
+
+Веб-загрузка создаёт коммиты, не связанные с локальной историей, поэтому обычный push
+будет отклонён. Положите полную версию поверх удалённой ветки без force:
+
+```powershell
+git fetch origin
+git reset --soft origin/main
+git commit -m "Полная версия: исходники, PWA, озвучка и аудирование"
+git push -u origin main
+```
+
+Локальные коммиты остаются в reflog, но ветка начнётся с удалённой истории — так
+ничего не перезаписывается.
 
 Если push отклонён (`rejected — fetch first`): `git pull --rebase origin main`, затем
 `git push`.
