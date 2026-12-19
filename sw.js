@@ -2,7 +2,7 @@
    После первого визита сайт открывается без интернета: ядро и React лежат в кэше,
    шрифты кэшируются по мере использования. При смене иконок или манифеста
    поднимите VERSION — старый кэш удалится при активации. */
-var VERSION = "hq-v1";
+var VERSION = "hq-v2";
 var BASE = new URL("./", self.location.href).href;
 var CORE = [
   BASE,
@@ -13,10 +13,6 @@ var CORE = [
   BASE + "icons/icon-maskable-512.png",
   BASE + "icons/apple-touch-icon-180.png",
   BASE + "icons/favicon-32.png"
-];
-var CDN = [
-  "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"
 ];
 
 function put(req, res) {
@@ -29,8 +25,6 @@ function put(req, res) {
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
     var jobs = CORE.map(function (url) { return c.add(url); });
-    // React с CDN нужен офлайну; если сеть не пустила — не валим установку.
-    CDN.forEach(function (url) { jobs.push(c.add(url)["catch"](function () { })); });
     return Promise.all(jobs);
   }).then(function () { return self.skipWaiting(); }));
 });

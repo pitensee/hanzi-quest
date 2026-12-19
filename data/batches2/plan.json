@@ -1,0 +1,1387 @@
+{
+  "count": 197,
+  "excluded": [
+    "点"
+  ],
+  "words": [
+    {
+      "zh": "啊",
+      "py": "a",
+      "cat": "Служебные слова",
+      "posSource": "particle",
+      "entries": 1
+    },
+    {
+      "zh": "爱好",
+      "py": "àihào",
+      "cat": "Спорт и досуг",
+      "posSource": "verb, noun",
+      "entries": 1
+    },
+    {
+      "zh": "白色",
+      "py": "báisè",
+      "cat": "Прилагательные",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "班",
+      "py": "bān",
+      "cat": "Учёба и работа",
+      "posSource": "noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "帮",
+      "py": "bāng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "帮忙",
+      "py": "bāngmáng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "包",
+      "py": "bāo",
+      "cat": "Дом и вещи",
+      "posSource": "verb, noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "本子",
+      "py": "běnzi",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "比",
+      "py": "bǐ",
+      "cat": "Служебные слова",
+      "posSource": "verb, preposition",
+      "entries": 1
+    },
+    {
+      "zh": "笔",
+      "py": "bǐ",
+      "cat": "Учёба и работа",
+      "posSource": "noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "别",
+      "py": "bié",
+      "cat": "Служебные слова",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "不错",
+      "py": "búcuò",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "不好意思",
+      "py": "bùhǎoyìsi",
+      "cat": "Приветствия и вежливость",
+      "posSource": "interjection",
+      "entries": 1
+    },
+    {
+      "zh": "长",
+      "py": "cháng",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "车站",
+      "py": "chēzhàn",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "出",
+      "py": "chū",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "出国",
+      "py": "chūguó",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "出来",
+      "py": "chūlái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "出门",
+      "py": "chūmén",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "出去",
+      "py": "chūqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "床",
+      "py": "chuáng",
+      "cat": "Дом и вещи",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "词",
+      "py": "cí",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "次",
+      "py": "cì",
+      "cat": "Числа и количество",
+      "posSource": "measure word, adjective",
+      "entries": 1
+    },
+    {
+      "zh": "从",
+      "py": "cóng",
+      "cat": "Служебные слова",
+      "posSource": "preposition, adverb",
+      "entries": 1
+    },
+    {
+      "zh": "从小",
+      "py": "cóngxiǎo",
+      "cat": "Время и даты",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "错",
+      "py": "cuò",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "打",
+      "py": "dǎ",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "打车",
+      "py": "dǎchē",
+      "cat": "Город и транспорт",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "打开",
+      "py": "dǎkāi",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "但",
+      "py": "dàn",
+      "cat": "Служебные слова",
+      "posSource": "conjunction, adverb",
+      "entries": 1
+    },
+    {
+      "zh": "但是",
+      "py": "dànshì",
+      "cat": "Служебные слова",
+      "posSource": "conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "得",
+      "py": "de",
+      "cat": "Служебные слова",
+      "posSource": "particle",
+      "entries": 1
+    },
+    {
+      "zh": "地",
+      "py": "de",
+      "cat": "Служебные слова",
+      "posSource": "particle",
+      "entries": 1
+    },
+    {
+      "zh": "等",
+      "py": "děng",
+      "cat": "Действия",
+      "posSource": "verb, preposition",
+      "entries": 1
+    },
+    {
+      "zh": "地铁",
+      "py": "dìtiě",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "懂",
+      "py": "dǒng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "动",
+      "py": "dòng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "饭馆",
+      "py": "fànguǎn",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "飞",
+      "py": "fēi",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "高",
+      "py": "gāo",
+      "cat": "Прилагательные",
+      "posSource": "adjective, noun",
+      "entries": 1
+    },
+    {
+      "zh": "高中",
+      "py": "gāozhōng",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "告诉",
+      "py": "gàosu",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "个子",
+      "py": "gèzi",
+      "cat": "Здоровье и тело",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "跟",
+      "py": "gēn",
+      "cat": "Служебные слова",
+      "posSource": "preposition, conjunction, noun, verb",
+      "entries": 1
+    },
+    {
+      "zh": "公交车",
+      "py": "gōngjiāochē",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "过",
+      "py": "guò",
+      "cat": "Действия",
+      "posSource": "verb, particle",
+      "entries": 2
+    },
+    {
+      "zh": "过来",
+      "py": "guòlái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "过年",
+      "py": "guònián",
+      "cat": "Время и даты",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "过去",
+      "py": "guòqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "还是",
+      "py": "háishi",
+      "cat": "Служебные слова",
+      "posSource": "adverb, conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "黑色",
+      "py": "hēisè",
+      "cat": "Прилагательные",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "红茶",
+      "py": "hóngchá",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "红色",
+      "py": "hóngsè",
+      "cat": "Прилагательные",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "后面",
+      "py": "hòumiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "花",
+      "py": "huā",
+      "cat": "Действия",
+      "posSource": "verb, noun, adjective",
+      "entries": 2
+    },
+    {
+      "zh": "画",
+      "py": "huà",
+      "cat": "Спорт и досуг",
+      "posSource": "verb, noun",
+      "entries": 1
+    },
+    {
+      "zh": "坏",
+      "py": "huài",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "回来",
+      "py": "huílái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "回去",
+      "py": "huíqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "机场",
+      "py": "jīchǎng",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "机票",
+      "py": "jīpiào",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "记得",
+      "py": "jìde",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "间",
+      "py": "jiān",
+      "cat": "Числа и количество",
+      "posSource": "measure word, noun",
+      "entries": 1
+    },
+    {
+      "zh": "教",
+      "py": "jiāo",
+      "cat": "Учёба и работа",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "教室",
+      "py": "jiàoshì",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "介绍",
+      "py": "jièshào",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "进",
+      "py": "jìn",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "近",
+      "py": "jìn",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "进来",
+      "py": "jìnlái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "进去",
+      "py": "jìnqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "经常",
+      "py": "jīngcháng",
+      "cat": "Время и даты",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "酒店",
+      "py": "jiǔdiàn",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "就",
+      "py": "jiù",
+      "cat": "Служебные слова",
+      "posSource": "adverb, preposition",
+      "entries": 1
+    },
+    {
+      "zh": "咖啡",
+      "py": "kāfēi",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "开始",
+      "py": "kāishǐ",
+      "cat": "Действия",
+      "posSource": "verb, noun",
+      "entries": 1
+    },
+    {
+      "zh": "开学",
+      "py": "kāixué",
+      "cat": "Учёба и работа",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "考",
+      "py": "kǎo",
+      "cat": "Учёба и работа",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "考试",
+      "py": "kǎoshì",
+      "cat": "Учёба и работа",
+      "posSource": "verb, noun",
+      "entries": 1
+    },
+    {
+      "zh": "可能",
+      "py": "kěnéng",
+      "cat": "Служебные слова",
+      "posSource": "adjective, noun, verb",
+      "entries": 1
+    },
+    {
+      "zh": "裤子",
+      "py": "kùzi",
+      "cat": "Дом и вещи",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "快",
+      "py": "kuài",
+      "cat": "Прилагательные",
+      "posSource": "adjective, adverb",
+      "entries": 1
+    },
+    {
+      "zh": "快乐",
+      "py": "kuàilè",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "快要",
+      "py": "kuàiyào",
+      "cat": "Служебные слова",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "篮球",
+      "py": "lánqiú",
+      "cat": "Спорт и досуг",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "累",
+      "py": "lèi",
+      "cat": "Здоровье и тело",
+      "posSource": "adjective, verb",
+      "entries": 1
+    },
+    {
+      "zh": "离",
+      "py": "lí",
+      "cat": "Служебные слова",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "里面",
+      "py": "lǐmiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "楼",
+      "py": "lóu",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "路",
+      "py": "lù",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "路上",
+      "py": "lùshang",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "旅游",
+      "py": "lǚyóu",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "绿茶",
+      "py": "lǜchá",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "绿色",
+      "py": "lǜsè",
+      "cat": "Прилагательные",
+      "posSource": "noun, adjective",
+      "entries": 1
+    },
+    {
+      "zh": "慢",
+      "py": "màn",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "没意思",
+      "py": "méiyìsi",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "每",
+      "py": "měi",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun, adverb",
+      "entries": 1
+    },
+    {
+      "zh": "门",
+      "py": "mén",
+      "cat": "Дом и вещи",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "门口",
+      "py": "ménkǒu",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "门票",
+      "py": "ménpiào",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "面",
+      "py": "miàn",
+      "cat": "Места и направления",
+      "posSource": "suffix, verb, noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "名",
+      "py": "míng",
+      "cat": "Числа и количество",
+      "posSource": "noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "拿",
+      "py": "ná",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "那么",
+      "py": "nàme",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun, conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "那样",
+      "py": "nàyàng",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun",
+      "entries": 1
+    },
+    {
+      "zh": "奶茶",
+      "py": "nǎichá",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "奶奶",
+      "py": "nǎinai",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "男孩儿",
+      "py": "nánháir",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "鸟",
+      "py": "niǎo",
+      "cat": "Погода и природа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "女孩儿",
+      "py": "nǚháir",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "旁边",
+      "py": "pángbiān",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "跑",
+      "py": "pǎo",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "跑步",
+      "py": "pǎobù",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "票",
+      "py": "piào",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "妻子",
+      "py": "qīzi",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "起来",
+      "py": "qǐlái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "前面",
+      "py": "qiánmiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "晴",
+      "py": "qíng",
+      "cat": "Погода и природа",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "球",
+      "py": "qiú",
+      "cat": "Спорт и досуг",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "让",
+      "py": "ràng",
+      "cat": "Служебные слова",
+      "posSource": "verb, preposition",
+      "entries": 1
+    },
+    {
+      "zh": "肉",
+      "py": "ròu",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "商场",
+      "py": "shāngchǎng",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "上来",
+      "py": "shànglái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "上面",
+      "py": "shàngmiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "上去",
+      "py": "shàngqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "上网",
+      "py": "shàngwǎng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "身体",
+      "py": "shēntǐ",
+      "cat": "Здоровье и тело",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "生日",
+      "py": "shēngrì",
+      "cat": "Время и даты",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "时",
+      "py": "shí",
+      "cat": "Время и даты",
+      "posSource": "noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "事情",
+      "py": "shìqing",
+      "cat": "Общие понятия",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "手",
+      "py": "shǒu",
+      "cat": "Здоровье и тело",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "手表",
+      "py": "shǒubiǎo",
+      "cat": "Дом и вещи",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "书包",
+      "py": "shūbāo",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "舒服",
+      "py": "shūfu",
+      "cat": "Здоровье и тело",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "送",
+      "py": "sòng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "虽然",
+      "py": "suīrán",
+      "cat": "Служебные слова",
+      "posSource": "conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "所以",
+      "py": "suǒyǐ",
+      "cat": "Служебные слова",
+      "posSource": "conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "疼",
+      "py": "téng",
+      "cat": "Здоровье и тело",
+      "posSource": "adjective, verb",
+      "entries": 1
+    },
+    {
+      "zh": "踢",
+      "py": "tī",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "题",
+      "py": "tí",
+      "cat": "Учёба и работа",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "条",
+      "py": "tiáo",
+      "cat": "Числа и количество",
+      "posSource": "measure word, noun",
+      "entries": 1
+    },
+    {
+      "zh": "跳舞",
+      "py": "tiàowǔ",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "头",
+      "py": "tóu",
+      "cat": "Здоровье и тело",
+      "posSource": "noun, measure word, adjective",
+      "entries": 1
+    },
+    {
+      "zh": "外国",
+      "py": "wàiguó",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "外面",
+      "py": "wàimiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "完",
+      "py": "wán",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "万",
+      "py": "wàn",
+      "cat": "Числа и количество",
+      "posSource": "numeral",
+      "entries": 1
+    },
+    {
+      "zh": "往",
+      "py": "wǎng",
+      "cat": "Служебные слова",
+      "posSource": "verb, preposition",
+      "entries": 1
+    },
+    {
+      "zh": "网上",
+      "py": "wǎngshang",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "忘",
+      "py": "wàng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "位",
+      "py": "wèi",
+      "cat": "Числа и количество",
+      "posSource": "measure word",
+      "entries": 1
+    },
+    {
+      "zh": "为什么",
+      "py": "wèishénme",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun",
+      "entries": 1
+    },
+    {
+      "zh": "希望",
+      "py": "xīwàng",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "洗",
+      "py": "xǐ",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "洗手间",
+      "py": "xǐshǒujiān",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "下来",
+      "py": "xiàlái",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "下面",
+      "py": "xiàmiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "下去",
+      "py": "xiàqù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "小孩儿",
+      "py": "xiǎoháir",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "小时候",
+      "py": "xiǎoshíhou",
+      "cat": "Время и даты",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "笑",
+      "py": "xiào",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "姓",
+      "py": "xìng",
+      "cat": "Семья и люди",
+      "posSource": "noun, verb",
+      "entries": 1
+    },
+    {
+      "zh": "姓名",
+      "py": "xìngmíng",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "颜色",
+      "py": "yánsè",
+      "cat": "Прилагательные",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "眼睛",
+      "py": "yǎnjing",
+      "cat": "Здоровье и тело",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "药",
+      "py": "yào",
+      "cat": "Здоровье и тело",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "药店",
+      "py": "yàodiàn",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "爷爷",
+      "py": "yéye",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "一会儿",
+      "py": "yíhuìr",
+      "cat": "Время и даты",
+      "posSource": "numeral-measure word, adverb",
+      "entries": 1
+    },
+    {
+      "zh": "已经",
+      "py": "yǐjīng",
+      "cat": "Время и даты",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "一起",
+      "py": "yìqǐ",
+      "cat": "Служебные слова",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "意思",
+      "py": "yìsi",
+      "cat": "Общие понятия",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "阴",
+      "py": "yīn",
+      "cat": "Погода и природа",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "因为",
+      "py": "yīnwèi",
+      "cat": "Служебные слова",
+      "posSource": "preposition, conjunction",
+      "entries": 1
+    },
+    {
+      "zh": "游",
+      "py": "yóu",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "游泳",
+      "py": "yóuyǒng",
+      "cat": "Спорт и досуг",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "有意思",
+      "py": "yǒuyìsi",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "有时",
+      "py": "yǒushí",
+      "cat": "Время и даты",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "右",
+      "py": "yòu",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "右边",
+      "py": "yòubian",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "鱼",
+      "py": "yú",
+      "cat": "Еда и напитки",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "远",
+      "py": "yuǎn",
+      "cat": "Прилагательные",
+      "posSource": "adjective",
+      "entries": 1
+    },
+    {
+      "zh": "运动",
+      "py": "yùndòng",
+      "cat": "Спорт и досуг",
+      "posSource": "verb, noun",
+      "entries": 1
+    },
+    {
+      "zh": "站",
+      "py": "zhàn",
+      "cat": "Город и транспорт",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "丈夫",
+      "py": "zhàngfu",
+      "cat": "Семья и люди",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "这么",
+      "py": "zhème",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun",
+      "entries": 1
+    },
+    {
+      "zh": "这样",
+      "py": "zhèyàng",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun",
+      "entries": 1
+    },
+    {
+      "zh": "着",
+      "py": "zhe",
+      "cat": "Служебные слова",
+      "posSource": "particle",
+      "entries": 1
+    },
+    {
+      "zh": "正",
+      "py": "zhèng",
+      "cat": "Служебные слова",
+      "posSource": "adverb, adjective",
+      "entries": 1
+    },
+    {
+      "zh": "周",
+      "py": "zhōu",
+      "cat": "Время и даты",
+      "posSource": "noun, measure word",
+      "entries": 1
+    },
+    {
+      "zh": "准备",
+      "py": "zhǔnbèi",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "自己",
+      "py": "zìjǐ",
+      "cat": "Местоимения и вопросы",
+      "posSource": "pronoun",
+      "entries": 1
+    },
+    {
+      "zh": "走",
+      "py": "zǒu",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "走路",
+      "py": "zǒulù",
+      "cat": "Действия",
+      "posSource": "verb",
+      "entries": 1
+    },
+    {
+      "zh": "足球",
+      "py": "zúqiú",
+      "cat": "Спорт и досуг",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "最",
+      "py": "zuì",
+      "cat": "Служебные слова",
+      "posSource": "adverb",
+      "entries": 1
+    },
+    {
+      "zh": "左",
+      "py": "zuǒ",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    },
+    {
+      "zh": "左边",
+      "py": "zuǒbian",
+      "cat": "Места и направления",
+      "posSource": "noun",
+      "entries": 1
+    }
+  ]
+}

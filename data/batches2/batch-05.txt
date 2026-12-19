@@ -1,0 +1,37 @@
+姓|Семья и люди|xìng|noun, verb
+姓名|Семья и люди|xìngmíng|noun
+颜色|Прилагательные|yánsè|noun
+眼睛|Здоровье и тело|yǎnjing|noun
+药|Здоровье и тело|yào|noun
+药店|Места и направления|yàodiàn|noun
+爷爷|Семья и люди|yéye|noun
+一会儿|Время и даты|yíhuìr|numeral-measure word, adverb
+已经|Время и даты|yǐjīng|adverb
+一起|Служебные слова|yìqǐ|adverb
+意思|Общие понятия|yìsi|noun
+阴|Погода и природа|yīn|adjective
+因为|Служебные слова|yīnwèi|preposition, conjunction
+游|Спорт и досуг|yóu|verb
+游泳|Спорт и досуг|yóuyǒng|verb
+有意思|Прилагательные|yǒuyìsi|adjective
+有时|Время и даты|yǒushí|adverb
+右|Места и направления|yòu|noun
+右边|Места и направления|yòubian|noun
+鱼|Еда и напитки|yú|noun
+远|Прилагательные|yuǎn|adjective
+运动|Спорт и досуг|yùndòng|verb, noun
+站|Город и транспорт|zhàn|noun
+丈夫|Семья и люди|zhàngfu|noun
+这么|Местоимения и вопросы|zhème|pronoun
+这样|Местоимения и вопросы|zhèyàng|pronoun
+着|Служебные слова|zhe|particle
+正|Служебные слова|zhèng|adverb, adjective
+周|Время и даты|zhōu|noun, measure word
+准备|Действия|zhǔnbèi|verb
+自己|Местоимения и вопросы|zìjǐ|pronoun
+走|Действия|zǒu|verb
+走路|Действия|zǒulù|verb
+足球|Спорт и досуг|zúqiú|noun
+最|Служебные слова|zuì|adverb
+左|Места и направления|zuǒ|noun
+左边|Места и направления|zuǒbian|noun

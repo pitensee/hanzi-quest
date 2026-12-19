@@ -102,6 +102,7 @@ const vm = UI.VM;
 const levelId = vm.firstReadyLevel();
 const lessons = vm.lessonsOfLevel[levelId];
 const lesson = lessons[0];
+const h2lesson = vm.lessonsOfLevel.hsk2[0];
 
 const fresh = vm.freshState();
 const today = vm.dayKey();
@@ -124,6 +125,7 @@ const noop = () => { };
 const screens = [
   ["App (путь, пустой прогресс)", () => UI.App()],
   ["Путь (с прогрессом)", () => UI.PathScreen({ s: learned, startLesson: noop, toast: noop, rv, startReview: noop, levelId, setLevelId: noop })],
+  ["Путь (HSK 2)", () => UI.PathScreen({ s: learned, startLesson: noop, toast: noop, rv, startReview: noop, levelId: "hsk2", setLevelId: noop })],
   ["Гримуар", () => UI.Grimoire({ s: learned, setWord: noop })],
   ["Гримуар (пустой поиск)", () => UI.Grimoire({ s: fresh, setWord: noop })],
   ["Академия (список)", () => UI.Academy({ s: learned, sec: null, setSec: noop, openSection: noop })],
@@ -177,6 +179,8 @@ screens.push(["Итог блица", () => UI.ResultView({
   title: "Блиц", blitz: true, onExit: noop
 })]);
 screens.push(["Поток урока", () => UI.LessonFlow({ lessonId: lesson.id, state: learned, onCommit: noop, onComplete: () => 0, onExit: noop })]);
+screens.push(["Знакомство HSK 2", () => UI.LearnCards({ ids: h2lesson.words, onDone: noop, onExit: noop })]);
+screens.push(["Поток урока HSK 2", () => UI.LessonFlow({ lessonId: h2lesson.id, state: learned, onCommit: noop, onComplete: () => 0, onExit: noop })]);
 
 screens.forEach(([name, fn]) => {
   const before = problems.length;

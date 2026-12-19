@@ -8,7 +8,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
 
 const BASE = "https://example.github.io/hanzi-quest/";
-const VERSION = "hq-v1";
+const VERSION = "hq-v2";
 const boxes = new Map();
 let online = true;
 let pass = 0;
@@ -100,8 +100,7 @@ ok(!!box && box.size >= 6, `sw.js: ядро в кэше (${box ? box.size : 0} �
 ok(box.has(abs(BASE)), "sw.js: главная страница в кэше");
 ok(box.has(abs(BASE + "index.html")), "sw.js: index.html в кэше");
 ok(box.has(abs(BASE + "icons/icon-192.png")), "sw.js: иконки в кэше");
-ok(box.has("https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"),
-  "sw.js: React с CDN в кэше");
+ok([...box.keys()].every(url => url.startsWith(BASE)), "все ресурсы ядра локальные");
 
 boxes.set("hq-v0", new Map([["https://old", "old"]]));
 await fire("activate", {});
@@ -116,8 +115,7 @@ const offlineNav = await request(BASE, "navigate");
 ok(offlineNav.body === "NET:" + BASE, "sw.js: офлайн-навигация берёт кэш");
 const offlineIcon = await request(BASE + "icons/icon-192.png");
 ok(offlineIcon.body === "NET:" + abs(BASE + "icons/icon-192.png"), "sw.js: офлайн-иконка из кэша");
-const offlineReact = await request("https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js");
-ok(offlineReact.body.indexOf("NET:") === 0, "sw.js: офлайн-React из кэша");
+
 const unknown = await request("https://cdn.example.com/unknown.js");
 ok(unknown.status === 504, "sw.js: неизвестный офлайн-запрос даёт 504");
 

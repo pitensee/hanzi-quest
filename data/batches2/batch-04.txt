@@ -1,0 +1,40 @@
+商场|Город и транспорт|shāngchǎng|noun
+上来|Действия|shànglái|verb
+上面|Места и направления|shàngmiàn|noun
+上去|Действия|shàngqù|verb
+上网|Действия|shàngwǎng|verb
+身体|Здоровье и тело|shēntǐ|noun
+生日|Время и даты|shēngrì|noun
+时|Время и даты|shí|noun, measure word
+事情|Общие понятия|shìqing|noun
+手|Здоровье и тело|shǒu|noun
+手表|Дом и вещи|shǒubiǎo|noun
+书包|Учёба и работа|shūbāo|noun
+舒服|Здоровье и тело|shūfu|adjective
+送|Действия|sòng|verb
+虽然|Служебные слова|suīrán|conjunction
+所以|Служебные слова|suǒyǐ|conjunction
+疼|Здоровье и тело|téng|adjective, verb
+踢|Спорт и досуг|tī|verb
+题|Учёба и работа|tí|noun
+条|Числа и количество|tiáo|measure word, noun
+跳舞|Спорт и досуг|tiàowǔ|verb
+头|Здоровье и тело|tóu|noun, measure word, adjective
+外国|Места и направления|wàiguó|noun
+外面|Места и направления|wàimiàn|noun
+完|Действия|wán|verb
+万|Числа и количество|wàn|numeral
+往|Служебные слова|wǎng|verb, preposition
+网上|Места и направления|wǎngshang|noun
+忘|Действия|wàng|verb
+位|Числа и количество|wèi|measure word
+为什么|Местоимения и вопросы|wèishénme|pronoun
+希望|Действия|xīwàng|verb
+洗|Действия|xǐ|verb
+洗手间|Места и направления|xǐshǒujiān|noun
+下来|Действия|xiàlái|verb
+下面|Места и направления|xiàmiàn|noun
+下去|Действия|xiàqù|verb
+小孩儿|Семья и люди|xiǎoháir|noun
+小时候|Время и даты|xiǎoshíhou|noun
+笑|Действия|xiào|verb

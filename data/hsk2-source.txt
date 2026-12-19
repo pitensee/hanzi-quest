@@ -1,0 +1,203 @@
+# HSK 3.0 Level 2 — 200 записей официального силлабуса (CLEC, ноябрь 2025).
+# Источник: xuetang.app/hsk/3.0/level-2 (пиньинь и часть речи оттуда).
+# Формат: слово|пиньинь|часть речи. Повторы-омографы (过, 花) сливаются при ingest.
+啊|a|particle
+爱好|àihào|verb, noun
+白色|báisè|noun
+班|bān|noun, measure word
+帮|bāng|verb
+帮忙|bāngmáng|verb
+包|bāo|verb, noun, measure word
+本子|běnzi|noun
+比|bǐ|verb, preposition
+笔|bǐ|noun, measure word
+别|bié|adverb
+不错|búcuò|adjective
+不好意思|bùhǎoyìsi|interjection
+长|cháng|adjective
+车站|chēzhàn|noun
+出|chū|verb
+出国|chūguó|verb
+出来|chūlái|verb
+出门|chūmén|verb
+出去|chūqù|verb
+床|chuáng|noun
+词|cí|noun
+次|cì|measure word, adjective
+从|cóng|preposition, adverb
+从小|cóngxiǎo|adverb
+错|cuò|adjective
+打|dǎ|verb
+打车|dǎchē|verb
+打开|dǎkāi|verb
+但|dàn|conjunction, adverb
+但是|dànshì|conjunction
+得|de|particle
+地|de|particle
+等|děng|verb, preposition
+地铁|dìtiě|noun
+点|diǎn|verb, noun, measure word
+懂|dǒng|verb
+动|dòng|verb
+饭馆|fànguǎn|noun
+飞|fēi|verb
+高|gāo|adjective, noun
+高中|gāozhōng|noun
+告诉|gàosu|verb
+个子|gèzi|noun
+跟|gēn|preposition, conjunction, noun, verb
+公交车|gōngjiāochē|noun
+过|guò|verb
+过来|guòlái|verb
+过年|guònián|verb
+过去|guòqù|verb
+过|guo|particle
+还是|háishi|adverb, conjunction
+黑色|hēisè|noun
+红茶|hóngchá|noun
+红色|hóngsè|noun
+后面|hòumiàn|noun
+花|huā|verb
+花|huā|noun, adjective
+画|huà|verb, noun
+坏|huài|adjective
+回来|huílái|verb
+回去|huíqù|verb
+机场|jīchǎng|noun
+机票|jīpiào|noun
+记得|jìde|verb
+间|jiān|measure word, noun
+教|jiāo|verb
+教室|jiàoshì|noun
+介绍|jièshào|verb
+进|jìn|verb
+近|jìn|adjective
+进来|jìnlái|verb
+进去|jìnqù|verb
+经常|jīngcháng|adverb
+酒店|jiǔdiàn|noun
+就|jiù|adverb, preposition
+咖啡|kāfēi|noun
+开始|kāishǐ|verb, noun
+开学|kāixué|verb
+考|kǎo|verb
+考试|kǎoshì|verb, noun
+可能|kěnéng|adjective, noun, verb
+裤子|kùzi|noun
+快|kuài|adjective, adverb
+快乐|kuàilè|adjective
+快要|kuàiyào|adverb
+篮球|lánqiú|noun
+累|lèi|adjective, verb
+离|lí|verb
+里面|lǐmiàn|noun
+楼|lóu|noun
+路|lù|noun
+路上|lùshang|noun
+旅游|lǚyóu|verb
+绿茶|lǜchá|noun
+绿色|lǜsè|noun, adjective
+慢|màn|adjective
+没意思|méiyìsi|adjective
+每|měi|pronoun, adverb
+门|mén|noun
+门口|ménkǒu|noun
+门票|ménpiào|noun
+面|miàn|suffix, verb, noun, measure word
+名|míng|noun, measure word
+拿|ná|verb
+那么|nàme|pronoun, conjunction
+那样|nàyàng|pronoun
+奶茶|nǎichá|noun
+奶奶|nǎinai|noun
+男孩儿|nánháir|noun
+鸟|niǎo|noun
+女孩儿|nǚháir|noun
+旁边|pángbiān|noun
+跑|pǎo|verb
+跑步|pǎobù|verb
+票|piào|noun
+妻子|qīzi|noun
+起来|qǐlái|verb
+前面|qiánmiàn|noun
+晴|qíng|adjective
+球|qiú|noun
+让|ràng|verb, preposition
+肉|ròu|noun
+商场|shāngchǎng|noun
+上来|shànglái|verb
+上面|shàngmiàn|noun
+上去|shàngqù|verb
+上网|shàngwǎng|verb
+身体|shēntǐ|noun
+生日|shēngrì|noun
+时|shí|noun, measure word
+事情|shìqing|noun
+手|shǒu|noun
+手表|shǒubiǎo|noun
+书包|shūbāo|noun
+舒服|shūfu|adjective
+送|sòng|verb
+虽然|suīrán|conjunction
+所以|suǒyǐ|conjunction
+疼|téng|adjective, verb
+踢|tī|verb
+题|tí|noun
+条|tiáo|measure word, noun
+跳舞|tiàowǔ|verb
+头|tóu|noun, measure word, adjective
+外国|wàiguó|noun
+外面|wàimiàn|noun
+完|wán|verb
+万|wàn|numeral
+往|wǎng|verb, preposition
+网上|wǎngshang|noun
+忘|wàng|verb
+位|wèi|measure word
+为什么|wèishénme|pronoun
+希望|xīwàng|verb
+洗|xǐ|verb
+洗手间|xǐshǒujiān|noun
+下来|xiàlái|verb
+下面|xiàmiàn|noun
+下去|xiàqù|verb
+小孩儿|xiǎoháir|noun
+小时候|xiǎoshíhou|noun
+笑|xiào|verb
+姓|xìng|noun, verb
+姓名|xìngmíng|noun
+颜色|yánsè|noun
+眼睛|yǎnjing|noun
+药|yào|noun
+药店|yàodiàn|noun
+爷爷|yéye|noun
+一会儿|yíhuìr|numeral-measure word, adverb
+已经|yǐjīng|adverb
+一起|yìqǐ|adverb
+意思|yìsi|noun
+阴|yīn|adjective
+因为|yīnwèi|preposition, conjunction
+游|yóu|verb
+游泳|yóuyǒng|verb
+有意思|yǒuyìsi|adjective
+有时|yǒushí|adverb
+右|yòu|noun
+右边|yòubian|noun
+鱼|yú|noun
+远|yuǎn|adjective
+运动|yùndòng|verb, noun
+站|zhàn|noun
+丈夫|zhàngfu|noun
+这么|zhème|pronoun
+这样|zhèyàng|pronoun
+着|zhe|particle
+正|zhèng|adverb, adjective
+周|zhōu|noun, measure word
+准备|zhǔnbèi|verb
+自己|zìjǐ|pronoun
+走|zǒu|verb
+走路|zǒulù|verb
+足球|zúqiú|noun
+最|zuì|adverb
+左|zuǒ|noun
+左边|zuǒbian|noun

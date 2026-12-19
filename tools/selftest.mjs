@@ -119,6 +119,25 @@ vm.lessons.forEach((l) => {
   eq(vm.wordsOfLesson[l.id].length, l.words.length, `wordsOfLesson[${l.id}] совпадает с lesson.words`);
 });
 
+// ------------------------------------------------------------------ HSK 2
+eq(vm.levelById.hsk2.state, "ready", "HSK 2 открыт");
+eq(vm.lessonsOfLevel.hsk2.length, 19, "HSK 2: 19 уроков");
+const hsk2Words = vm.words.filter((w) => w.level === "hsk2");
+eq(hsk2Words.length, 197, "HSK 2: 197 слов");
+hsk2Words.forEach((w) => {
+  ok(!!w.lesson && !!vm.lessonById[w.lesson] && vm.lessonById[w.lesson].level === "hsk2",
+    `${w.id}: урок уровня HSK 2`);
+});
+const h2 = vm.freshState();
+ok(vm.lessonUnlocked(h2, "hsk2-l01"), "первый урок HSK 2 открыт");
+eq(vm.nextLessonId(h2, "hsk2"), "hsk2-l01", "nextLessonId для HSK 2");
+ok(!vm.levelComplete(h2, "hsk2"), "HSK 2 сначала не пройден");
+const h2done = JSON.parse(JSON.stringify(h2));
+vm.lessonsOfLevel.hsk2.forEach((l) => { h2done.lessons[l.id] = { done: true, best: 100, runs: 1 }; });
+ok(vm.levelComplete(h2done, "hsk2"), "HSK 2 пройден, когда все уроки done");
+ok(vm.buildAch().find((a) => a.id === "level2").test(h2done), "достижение «HSK 2 пройден»");
+eq(vm.levelProgress(h2, "hsk2").total, 19, "levelProgress видит 19 уроков HSK 2");
+
 // ------------------------------------------------------------------ задания
 let minQs = 1e9, maxQs = 0;
 vm.lessons.forEach((lesson) => {
@@ -351,7 +370,7 @@ const ach = vm.buildAch();
 ok(ach.length >= 9, `достижений ${ach.length}`);
 eq(new Set(ach.map((a) => a.id)).size, ach.length, "id достижений уникальны");
 ok(ach.every((a) => typeof a.test === "function"), "у каждого достижения есть test");
-eq(ach.length, 15, "достижений 15");
+eq(ach.length, 16, "достижений 16");
 const earAch = ach.filter((a) => a.id === "ears" || a.id === "ears50");
 eq(earAch.length, 2, "два достижения за слух");
 const s10 = vm.sanitize({ v: 3, stats: { listenOk: 10 } });

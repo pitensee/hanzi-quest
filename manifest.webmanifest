@@ -1,7 +1,7 @@
 {
-  "name": "HANZI QUEST — HSK 1",
+  "name": "HANZI QUEST — HSK 1–2",
   "short_name": "HANZI QUEST",
-  "description": "Тренажёр китайского по HSK 1: 300 слов, 28 уроков, интервальное повторение и озвучка.",
+  "description": "Тренажёр китайского по HSK 1 и HSK 2: 497 слов, 47 уроков, интервальное повторение и озвучка.",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./",

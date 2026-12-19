@@ -1,0 +1,40 @@
+快|Прилагательные|kuài|adjective, adverb
+快乐|Прилагательные|kuàilè|adjective
+快要|Служебные слова|kuàiyào|adverb
+篮球|Спорт и досуг|lánqiú|noun
+累|Здоровье и тело|lèi|adjective, verb
+离|Служебные слова|lí|verb
+里面|Места и направления|lǐmiàn|noun
+楼|Город и транспорт|lóu|noun
+路|Город и транспорт|lù|noun
+路上|Места и направления|lùshang|noun
+旅游|Спорт и досуг|lǚyóu|verb
+绿茶|Еда и напитки|lǜchá|noun
+绿色|Прилагательные|lǜsè|noun, adjective
+慢|Прилагательные|màn|adjective
+没意思|Прилагательные|méiyìsi|adjective
+每|Местоимения и вопросы|měi|pronoun, adverb
+门|Дом и вещи|mén|noun
+门口|Места и направления|ménkǒu|noun
+门票|Город и транспорт|ménpiào|noun
+面|Места и направления|miàn|suffix, verb, noun, measure word
+名|Числа и количество|míng|noun, measure word
+拿|Действия|ná|verb
+那么|Местоимения и вопросы|nàme|pronoun, conjunction
+那样|Местоимения и вопросы|nàyàng|pronoun
+奶茶|Еда и напитки|nǎichá|noun
+奶奶|Семья и люди|nǎinai|noun
+男孩儿|Семья и люди|nánháir|noun
+鸟|Погода и природа|niǎo|noun
+女孩儿|Семья и люди|nǚháir|noun
+旁边|Места и направления|pángbiān|noun
+跑|Спорт и досуг|pǎo|verb
+跑步|Спорт и досуг|pǎobù|verb
+票|Город и транспорт|piào|noun
+妻子|Семья и люди|qīzi|noun
+起来|Действия|qǐlái|verb
+前面|Места и направления|qiánmiàn|noun
+晴|Погода и природа|qíng|adjective
+球|Спорт и досуг|qiú|noun
+让|Служебные слова|ràng|verb, preposition
+肉|Еда и напитки|ròu|noun

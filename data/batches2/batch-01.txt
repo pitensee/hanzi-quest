@@ -1,0 +1,40 @@
+啊|Служебные слова|a|particle
+爱好|Спорт и досуг|àihào|verb, noun
+白色|Прилагательные|báisè|noun
+班|Учёба и работа|bān|noun, measure word
+帮|Действия|bāng|verb
+帮忙|Действия|bāngmáng|verb
+包|Дом и вещи|bāo|verb, noun, measure word
+本子|Учёба и работа|běnzi|noun
+比|Служебные слова|bǐ|verb, preposition
+笔|Учёба и работа|bǐ|noun, measure word
+别|Служебные слова|bié|adverb
+不错|Прилагательные|búcuò|adjective
+不好意思|Приветствия и вежливость|bùhǎoyìsi|interjection
+长|Прилагательные|cháng|adjective
+车站|Город и транспорт|chēzhàn|noun
+出|Действия|chū|verb
+出国|Действия|chūguó|verb
+出来|Действия|chūlái|verb
+出门|Действия|chūmén|verb
+出去|Действия|chūqù|verb
+床|Дом и вещи|chuáng|noun
+词|Учёба и работа|cí|noun
+次|Числа и количество|cì|measure word, adjective
+从|Служебные слова|cóng|preposition, adverb
+从小|Время и даты|cóngxiǎo|adverb
+错|Прилагательные|cuò|adjective
+打|Действия|dǎ|verb
+打车|Город и транспорт|dǎchē|verb
+打开|Действия|dǎkāi|verb
+但|Служебные слова|dàn|conjunction, adverb
+但是|Служебные слова|dànshì|conjunction
+得|Служебные слова|de|particle
+地|Служебные слова|de|particle
+等|Действия|děng|verb, preposition
+地铁|Город и транспорт|dìtiě|noun
+懂|Действия|dǒng|verb
+动|Действия|dòng|verb
+饭馆|Еда и напитки|fànguǎn|noun
+飞|Действия|fēi|verb
+高|Прилагательные|gāo|adjective, noun

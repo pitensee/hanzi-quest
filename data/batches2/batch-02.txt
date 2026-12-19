@@ -1,0 +1,40 @@
+高中|Учёба и работа|gāozhōng|noun
+告诉|Действия|gàosu|verb
+个子|Здоровье и тело|gèzi|noun
+跟|Служебные слова|gēn|preposition, conjunction, noun, verb
+公交车|Город и транспорт|gōngjiāochē|noun
+过|Действия|guò|verb, particle
+过来|Действия|guòlái|verb
+过年|Время и даты|guònián|verb
+过去|Действия|guòqù|verb
+还是|Служебные слова|háishi|adverb, conjunction
+黑色|Прилагательные|hēisè|noun
+红茶|Еда и напитки|hóngchá|noun
+红色|Прилагательные|hóngsè|noun
+后面|Места и направления|hòumiàn|noun
+花|Действия|huā|verb, noun, adjective
+画|Спорт и досуг|huà|verb, noun
+坏|Прилагательные|huài|adjective
+回来|Действия|huílái|verb
+回去|Действия|huíqù|verb
+机场|Город и транспорт|jīchǎng|noun
+机票|Город и транспорт|jīpiào|noun
+记得|Действия|jìde|verb
+间|Числа и количество|jiān|measure word, noun
+教|Учёба и работа|jiāo|verb
+教室|Учёба и работа|jiàoshì|noun
+介绍|Действия|jièshào|verb
+进|Действия|jìn|verb
+近|Прилагательные|jìn|adjective
+进来|Действия|jìnlái|verb
+进去|Действия|jìnqù|verb
+经常|Время и даты|jīngcháng|adverb
+酒店|Город и транспорт|jiǔdiàn|noun
+就|Служебные слова|jiù|adverb, preposition
+咖啡|Еда и напитки|kāfēi|noun
+开始|Действия|kāishǐ|verb, noun
+开学|Учёба и работа|kāixué|verb
+考|Учёба и работа|kǎo|verb
+考试|Учёба и работа|kǎoshì|verb, noun
+可能|Служебные слова|kěnéng|adjective, noun, verb
+裤子|Дом и вещи|kùzi|noun

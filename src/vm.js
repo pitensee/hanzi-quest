@@ -22,6 +22,7 @@ var HQ = (function () {
   // Идентификаторы демо-версии (v2). Нужны только для переноса прогресса:
   // в v3 ключ слова — сам иероглиф.
   var LEGACY_IDS = {
+    "有点儿": "有一点儿",
     "你": "ni", "我": "wo", "叫": "jiao", "什么": "shenme", "名字": "mingzi",
     "认识": "renshi", "高兴": "gaoxing", "很": "hen", "谢谢": "xiexie",
     "再见": "zaijian", "你好": "nihao", "妈妈": "mama", "爸爸": "baba",
@@ -1138,6 +1139,7 @@ var HQ = (function () {
         { id: "lessons10", zh: "\u5341\u8bfe", title: "\u0414\u0435\u0441\u044f\u0442\u044c \u0443\u0440\u043e\u043a\u043e\u0432", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 10 \u0443\u0440\u043e\u043a\u043e\u0432", test: function (s) { return lessonsDone(s) >= 10; } },
         { id: "lessons25", zh: "\u5b66\u7ae5", title: "\u041f\u043e\u043b\u043e\u0432\u0438\u043d\u0430 \u043f\u0443\u0442\u0438", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 25 \u0443\u0440\u043e\u043a\u043e\u0432", test: function (s) { return lessonsDone(s) >= 25; } },
         { id: "level1", zh: "\u7ea7", title: "HSK 1 \u043f\u0440\u043e\u0439\u0434\u0435\u043d", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 \u0432\u0441\u0435 \u0443\u0440\u043e\u043a\u0438 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f", test: function (s) { return levelComplete(s, firstReadyLevel()); } },
+        { id: "level2", zh: "\u4e8c", title: "HSK 2 \u043f\u0440\u043e\u0439\u0434\u0435\u043d", desc: "\u041f\u0440\u043e\u0439\u0434\u0438 \u0432\u0441\u0435 \u0443\u0440\u043e\u043a\u0438 \u0432\u0442\u043e\u0440\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f", test: function (s) { return levelComplete(s, "hsk2"); } },
         { id: "ears", zh: "\u542c", title: "\u0421\u043b\u0443\u0445", desc: "\u0414\u0430\u0439 10 \u0432\u0435\u0440\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u043d\u0430 \u0441\u043b\u0443\u0445", test: function (s) { return s.stats.listenOk >= 10; } },
         { id: "ears50", zh: "\u806a", title: "\u0422\u043e\u043d\u043a\u0438\u0439 \u0441\u043b\u0443\u0445", desc: "\u0414\u0430\u0439 50 \u0432\u0435\u0440\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u043d\u0430 \u0441\u043b\u0443\u0445", test: function (s) { return s.stats.listenOk >= 50; } }
       ];

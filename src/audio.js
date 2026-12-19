@@ -1,6 +1,6 @@
 /* HANZI QUEST — озвучка. Отдельный слой без React и DOM: голоса браузера,
    настройки, воспроизведение. В Node проверяется с заглушкой speechSynthesis.
-   Источник звука один — Web Speech; аудиопак подключается в M3 в speak(). */
+   Встроенные записи работают при запуске из файла. */
 var AUDIO = (function () {
   "use strict";
 
@@ -109,16 +109,21 @@ var AUDIO = (function () {
     });
   }
 
+  function hasClips() {
+    return typeof HQ_CLIPS !== "undefined" && typeof Audio !== "undefined";
+  }
+
   function available() {
-    return !!(st.on && voicesCache.length && synth() && UttCtor());
+    return !!(st.on && (hasClips() || (voicesCache.length && synth() && UttCtor())));
   }
 
   function status() {
     var v = pick();
-    var why = !st.on ? "off" : !synth() ? "nosynth" : !voicesCache.length ? "novoice" : !UttCtor() ? "nouter" : "ok";
+    var why = !st.on ? "off" : hasClips() ? "ok" : !synth() ? "nosynth" : !voicesCache.length ? "novoice" : !UttCtor() ? "nouter" : "ok";
     return {
       on: !!st.on, ok: why === "ok",
-      voice: v ? v.name : "", online: v ? !v.local : false,
+      voice: hasClips() && (!st.voice || !v) ? "Встроенная озвучка" : v ? v.name : "",
+      online: !!(v && !v.local && (st.voice || !hasClips())),
       count: voicesCache.length, why: why
     };
   }
@@ -163,6 +168,7 @@ var AUDIO = (function () {
   function set(patch) {
     if (!patch) return get();
     if ("on" in patch) st.on = !!patch.on;
+    if (!st.on) stop();
     if ("auto" in patch) st.auto = !!patch.auto;
     if ("rate" in patch) st.rate = clamp(patch.rate, 0.5, 1.2);
     if ("slow" in patch) st.slow = clamp(patch.slow, 0.4, 1);
@@ -184,6 +190,7 @@ var AUDIO = (function () {
   function stop() {
     var c = current;
     current = null;
+    if (c && c.player) c.player.pause();
     var s = synth();
     // Лишний cancel() перед первым speak() в некоторых браузерах «съедает» фразу.
     if (s && (c || s.speaking || s.pending)) {
@@ -198,6 +205,34 @@ var AUDIO = (function () {
     var cleanText = clean(text);
     if (!cleanText) return false;
     var s = synth(), U = UttCtor();
+    var packed = hasClips() && HQ_CLIPS[cleanText];
+    if (packed && (!st.voice || !s || !U || !voicesCache.length)) {
+      stop();
+      var player = new Audio("data:audio/mpeg;base64," + packed);
+      player.playbackRate = clamp(opts.rate != null ? opts.rate : (opts.slow ? st.slow : st.rate), 0.4, 1.4);
+      var clipKey = key || ("t:" + cleanText);
+      var clip = { player: player, finish: function () {
+        if (clip.done) return;
+        clip.done = true;
+        if (current === clip) current = null;
+        emit("end", { key: clipKey, text: cleanText });
+        if (opts.onEnd) opts.onEnd();
+      }};
+      current = clip;
+      last = {key: clipKey, text: cleanText};
+      player.onplaying = function () { emit("start", {key: clipKey, text: cleanText}); };
+      player.onended = clip.finish;
+      function failed(e) {
+        if (!clip.done) emit("error", {key: clipKey, error: e});
+        clip.finish();
+      }
+      player.onerror = failed;
+      try {
+        var pending = player.play();
+        if (pending) pending.catch(failed);
+      } catch (e) { failed(e); return false; }
+      return true;
+    }
     if (!s || !U || !voicesCache.length) { emit("unavailable", status()); return false; }
 
     var voice = pick();
@@ -244,7 +279,7 @@ var AUDIO = (function () {
     return speak(last.key, last.text, { slow: !!slow });
   }
 
-  // M3: предзагрузка клипов аудиопака. Пока источник только синтез.
+  // Записи уже встроены в страницу.
   function preload() { return []; }
 
   function init() {

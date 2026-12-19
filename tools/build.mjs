@@ -35,12 +35,18 @@ const safeJson = rawJson.replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").r
 const app = [
   read("src/icons.js"),
   read("src/refdata.js"),
+  "var HQ_CLIPS = " + read("data/audio-clips.json") + ";",
   read("src/audio.js"),
   read("src/vm.js"),
   read("src/ui.js")
 ].join("\n\n");
 
 let html = read("src/shell.html");
+const libs = ["react", "react-dom"].map((name) =>
+  "/* " + read("src/vendor/" + name + "-LICENSE.txt") + " */\n" +
+  read("src/vendor/" + name + ".production.min.js")
+).join("\n");
+html = html.replace("/*HQ:VENDOR*/", () => libs);
 html = html.replace("/*HQ:STYLE*/", () => read("src/style.css"));
 html = html.replace("/*HQ:DATA*/", () => safeJson);
 html = html.replace("/*HQ:APP*/", () => app);

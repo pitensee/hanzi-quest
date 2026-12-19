@@ -783,7 +783,7 @@ function PathScreen(props) {
           (s.lessons[nextLesson.id] && s.lessons[nextLesson.id].done ? "Повторить урок " : "Продолжить: урок ") + nextLesson.n,
           " ", h(Icon, { n: "arrow", size: 18 })),
         ready && !nextLesson && h("p", { className: "reward" }, "Все уроки уровня пройдены. Отличная работа!"),
-        !ready && h("p", { className: "small muted" }, "Сначала закончи HSK 1.")),
+        !ready && h("p", { className: "small muted" }, "Этот уровень ещё готовится.")),
       h("div", { className: "hero-r", "aria-hidden": "true" },
         h("div", { className: "hero-char zh" }, lv.zh ? lv.zh[0] : "学"),
         h("span", { className: "hero-lv" }, "Ур. ", lvInfo.level, " · ", lvInfo.title))),
@@ -901,7 +901,7 @@ function Grimoire(props) {
   return h("div", { className: "screen" },
     h(PageHead, {
       title: "Гримуар", zh: "词典",
-      sub: "Словарь HSK 1: " + WORDS.length + " слов с разбором, примерами и расписанием повторений.",
+      sub: "Словарь: " + WORDS.length + " слов с разбором, примерами и расписанием повторений.",
       s: s
     }),
     h("div", { className: "filters" },
@@ -915,7 +915,7 @@ function Grimoire(props) {
       h("div", { className: "filter-row" },
         h("label", { className: "sel" },
           h("span", { className: "sr" }, "Уровень"),
-          h("select", { value: lv, onChange: function (e) { setLv(e.target.value); } },
+          h("select", { "aria-label": "Уровень", value: lv, onChange: function (e) { setLv(e.target.value); } },
             h("option", { value: "all" }, "Все уровни"),
             LEVELS.map(function (l) { return h("option", { key: l.id, value: l.id }, l.title); }))),
         h("label", { className: "sel" },
@@ -1615,7 +1615,7 @@ function ProfileScreen(props) {
             value: AUDIO.voices().some(function (v) { return v.name === au.voice; }) ? au.voice : "",
             onChange: function (e) { AUDIO.set({ voice: e.target.value }); }
           },
-            h("option", { value: "" }, "Автоматически"),
+            h("option", { value: "" }, "Встроенная озвучка"),
             AUDIO.voices().map(function (v) {
               return h("option", { key: v.name, value: v.name },
                 v.name + (v.local ? " · офлайн" : " · онлайн"));
@@ -1823,7 +1823,7 @@ function App() {
     var warn = function () {
       if (audioWarned.current) return;
       audioWarned.current = true;
-      toast("Не удалось озвучить: проверьте интернет и китайский голос в браузере.");
+      toast("Не удалось воспроизвести запись. Нажмите на динамик ещё раз.");
     };
     var offErr = AUDIO.on("error", warn);
     var offNo = AUDIO.on("unavailable", warn);
@@ -2045,7 +2045,7 @@ function App() {
             className: "badge", "aria-label": "Ждут повторения: " + rv.dueWords
           }, rv.dueWords));
       })),
-      h("p", { className: "side-note" }, "HSK 1 · ", WORDS.length, " слов. Прогресс хранится в этом браузере.")),
+      h("p", { className: "side-note" }, "HSK 1–2 · ", WORDS.length, " слов. Прогресс хранится в этом браузере.")),
 
     h("main", { className: "main", id: "main" },
       h("div", { className: "mobile-brand" },
